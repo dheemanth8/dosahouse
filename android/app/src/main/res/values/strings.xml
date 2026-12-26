@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Raja\'s Dosa House</string>
+    <string name="title_activity_main">Raja\'s Dosa House</string>
+    <string name="package_name">com.rajasdosahouse.app</string>
+    <string name="custom_url_scheme">com.rajasdosahouse.app</string>
+</resources>

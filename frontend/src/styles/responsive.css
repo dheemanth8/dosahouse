@@ -1,0 +1,393 @@
+/* ============================================================================
+   MOBILE, SMALL-PHONE & SAFE-AREA RESPONSIVE POLISH
+   Keeps desktop layout & sticky scroll tracks intact while making every screen
+   down to 320px–430px phones feel native, touch-friendly, and overflow-free.
+   ============================================================================ */
+
+/* Prevent horizontal drift without breaking position: sticky on desktop */
+html,
+body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Smooth momentum touch scrolling for horizontal chip bars */
+.menu-tabs,
+.rdh-trio-tabs {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.menu-tabs::-webkit-scrollbar,
+.rdh-trio-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prevent long card names or QR URLs from overflowing on any viewport */
+.pc-bottom > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.pc-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rdh-logo--card {
+  width: clamp(108px, 34vw, 170px);
+}
+.qr-frame {
+  max-width: 100%;
+}
+.qr-frame svg {
+  max-width: 100%;
+  height: auto;
+}
+.qr-frame > div:last-child {
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* Ensure modals stay scrollable when the mobile keyboard is open */
+.modal-dialog {
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+/* Respect touch tap targets & iOS Safari safe areas */
+.site-header {
+  padding-top: env(safe-area-inset-top);
+}
+.mobile-drawer {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.dawn-intro__skip {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+}
+.dawn-intro__progress {
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+/* ============================================================================
+   MOBILE & PHABLET (<= 767px)
+   ============================================================================ */
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: clamp(1rem, 4.5vw, 1.5rem);
+  }
+
+  /* Stop iOS Safari from auto-zooming on input focus */
+  input,
+  textarea,
+  select,
+  .lookup-inline-bar input,
+  .menu-search input {
+    font-size: 16px !important;
+  }
+
+  /* Keep hero text safely centered INSIDE the rounded photo arch on mobile */
+  .arch-hero-sticky {
+    min-height: 90svh;
+    height: 90svh;
+    padding-top: calc(var(--header-h) + 0.75rem);
+    align-items: flex-end;
+  }
+  .arch-hero-frame {
+    width: calc(100vw - 1.25rem);
+    height: min(76svh, 620px);
+    border-radius: 190px 190px 0 0;
+  }
+  .arch-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(42, 13, 13, 0.25) 0%,
+      rgba(42, 13, 13, 0.56) 44%,
+      rgba(42, 13, 13, 0.86) 100%
+    );
+  }
+  .arch-hero-copy {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: min(76svh, 620px);
+    padding: 3.5rem 1.75rem 2.25rem;
+    justify-content: center;
+  }
+  .arch-hero-kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    padding: 0.36rem 0.8rem;
+    margin-bottom: 0.9rem;
+  }
+  .arch-hero-title {
+    font-size: clamp(2.15rem, 9.2vw, 3rem);
+    line-height: 1;
+  }
+  .arch-hero-sub {
+    font-size: clamp(1rem, 4.2vw, 1.18rem);
+    max-width: 30ch;
+    margin-top: 0.85rem;
+  }
+  .arch-hero-actions {
+    margin-top: 1.35rem;
+    justify-content: center;
+  }
+
+  /* Manifesto overlap image spacing */
+  .rdh-manifesto {
+    padding-block: 3.75rem;
+  }
+  .rdh-overlap-stack {
+    padding-left: 0;
+    padding-bottom: 2.25rem;
+  }
+  .rdh-overlap-secondary {
+    width: 52%;
+    border-width: 4px;
+    bottom: 0;
+  }
+  .rdh-edition-stamp {
+    top: 0.9rem;
+    right: 0.9rem;
+    padding: 0.5rem 0.72rem;
+  }
+  .rdh-edition-stamp strong {
+    font-size: 0.88rem;
+  }
+
+  /* Signature Trio tabs become a clean horizontal swipe row */
+  .rdh-trio-header {
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .rdh-trio-tabs {
+    flex-direction: row;
+    min-width: 0;
+    width: 100%;
+    overflow-x: auto;
+    gap: 0.55rem;
+    padding-bottom: 0.35rem;
+  }
+  .rdh-trio-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border: 1px solid rgba(42, 13, 13, 0.16);
+    border-radius: 999px;
+    padding: 0.48rem 0.9rem;
+    font-size: 0.88rem;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .rdh-trio-tab:hover,
+  .rdh-trio-tab.is-active {
+    padding-left: 0.9rem;
+    background: var(--obsidian);
+    color: var(--ivory);
+    border-color: var(--obsidian);
+  }
+  .rdh-trio-tab.is-active span {
+    color: var(--turmeric);
+  }
+  .rdh-trio-arch-photo {
+    aspect-ratio: 4 / 3.4;
+    border-radius: 170px 170px 4px 4px;
+    max-height: 46svh;
+  }
+  .rdh-trio-progress {
+    margin-top: 1.35rem;
+  }
+
+  /* Highway band */
+  .rdh-highway-band {
+    min-height: auto;
+  }
+  .rdh-highway-inner {
+    padding-block: 3rem;
+  }
+  .rdh-highway-panel {
+    width: 100%;
+    padding: 1.5rem 1.25rem;
+  }
+  .rdh-highway-facts span {
+    font-size: 0.62rem;
+    padding: 0.34rem 0.6rem;
+  }
+
+  /* Horizontal Menu Chapters turn into a sleek vertical stack on mobile */
+  .chapters-intro {
+    padding: 3.25rem 0 1.5rem;
+  }
+  .chapters-pin-track {
+    padding-bottom: 3rem;
+  }
+  .chapters-rail {
+    gap: 1.15rem;
+  }
+  .chapter-body {
+    padding: 1.2rem 1.25rem 1.4rem;
+  }
+
+  /* Smart Card Club & Closing band */
+  .rdh-club-band,
+  .rdh-closing-band {
+    padding-block: 3.5rem;
+  }
+  .rdh-rating-card {
+    padding: 0.25rem 0 0.25rem 1.25rem;
+  }
+  .smartcard-hero {
+    padding-top: calc(var(--header-h) + 2rem);
+    padding-bottom: 3rem;
+  }
+
+  /* Menu page toolbar, rows & parcel banner */
+  .menu-toolbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .menu-row {
+    gap: 0.65rem;
+  }
+  .menu-row-name {
+    font-size: 0.96rem;
+  }
+  .parcel-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .parcel-banner .btn {
+    width: 100%;
+  }
+
+  /* Contact page */
+  .contact-grid {
+    gap: 2rem;
+  }
+  .qr-frame {
+    width: 100%;
+  }
+
+  /* Mobile-centered GeoPopup & Toasts respecting home indicator */
+  .geo-popup {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    width: auto;
+    padding: 1.1rem 1.15rem 1.2rem;
+  }
+  .toast-root {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  /* Footer spacing */
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+}
+
+/* ============================================================================
+   COMPACT PHONES (<= 480px — e.g. iPhone SE / 360px Android)
+   ============================================================================ */
+
+@media (max-width: 480px) {
+  .nav-inner {
+    gap: 0.5rem;
+  }
+  .rdh-logo--nav {
+    width: 118px;
+  }
+  .nav-actions {
+    gap: 0.45rem;
+  }
+  .nav-actions .btn {
+    padding: 0.48rem 0.68rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+  .mobile-menu-btn {
+    padding: 0.46rem 0.6rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .arch-hero-frame {
+    height: min(74svh, 540px);
+    border-radius: 150px 150px 0 0;
+  }
+  .arch-hero-copy {
+    height: min(74svh, 540px);
+    padding: 2.75rem 1.35rem 1.75rem;
+  }
+  .arch-hero-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .physical-card {
+    min-height: 205px;
+    padding: 1.15rem 1.2rem;
+  }
+  .pc-badge-10 {
+    font-size: 0.68rem;
+    padding: 0.28rem 0.55rem;
+  }
+  .pc-code {
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+  }
+
+  .lookup-inline-bar {
+    flex-direction: column;
+  }
+  .lookup-inline-bar input,
+  .lookup-inline-bar .btn {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .rdh-closing-band .btn,
+  .rdh-club-band .btn {
+    width: 100%;
+  }
+
+  /* Restyled Dawn Intro on small portrait phones */
+  .dawn-intro__stage {
+    width: min(88vw, 340px);
+    padding: 2rem 1.25rem 1.5rem;
+  }
+  .dawn-intro__overline,
+  .dawn-intro__sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+  }
+  .dawn-intro__title {
+    font-size: clamp(1.75rem, 8.2vw, 2.4rem);
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ============================================================================
+   SHORT LANDSCAPE PHONES (max-height: 540px)
+   ============================================================================ */
+
+@media (max-height: 540px) {
+  .dawn-intro__stage {
+    width: min(56vw, 320px);
+    aspect-ratio: 4 / 3.8;
+    padding: 1.25rem 1rem;
+  }
+  .dawn-intro__rule {
+    margin: 0.8rem auto 0.7rem;
+  }
+  .dawn-intro__progress {
+    bottom: 0.75rem;
+  }
+}

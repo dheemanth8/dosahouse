@@ -1,0 +1,355 @@
+/* ============================================================================
+   RESTYLED ARCHITECTURAL DAWN CURTAIN INTRO
+   Double-panel velvet doors + brass hairline gable arch + masked editorial type
+   ============================================================================ */
+
+.dawn-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.dawn-intro.is-leaving {
+  pointer-events: none;
+}
+
+/* Split left / right curtain panels that part smoothly to reveal the hero */
+.dawn-intro__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    radial-gradient(ellipse at 100% 50%, rgba(232, 93, 42, 0.14) 0%, transparent 58%),
+    linear-gradient(180deg, #1b0808 0%, #2a0d0d 55%, #170606 100%);
+  transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  z-index: 1;
+}
+
+.dawn-intro__panel--left {
+  left: 0;
+  border-right: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.dawn-intro__panel--right {
+  right: 0;
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(249, 201, 28, 0.12) 0%, transparent 58%),
+    linear-gradient(180deg, #1b0808 0%, #2a0d0d 55%, #170606 100%);
+  border-left: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.dawn-intro.is-leaving .dawn-intro__panel--left {
+  transform: translate3d(-101%, 0, 0);
+}
+.dawn-intro.is-leaving .dawn-intro__panel--right {
+  transform: translate3d(101%, 0, 0);
+}
+
+/* Subtle warm film grain shimmer */
+.dawn-intro__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image:
+    radial-gradient(rgba(253, 248, 238, 0.9) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  transition: opacity 0.45s ease;
+}
+
+.dawn-intro.is-leaving .dawn-intro__grain {
+  opacity: 0;
+}
+
+/* Ambient sunrise glow pulsing gently behind the center arch */
+.dawn-intro__glow {
+  position: absolute;
+  z-index: 2;
+  width: min(74vw, 560px);
+  height: min(74vw, 560px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(249, 201, 28, 0.2) 0%,
+    rgba(232, 93, 42, 0.1) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 1.1s ease, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.dawn-intro.is-ready .dawn-intro__glow {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dawn-intro.is-leaving .dawn-intro__glow {
+  opacity: 0;
+  transform: scale(1.25);
+  transition-duration: 0.45s;
+}
+
+/* Center editorial plate */
+.dawn-intro__stage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(86vw, 430px);
+  aspect-ratio: 4 / 4.6;
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  color: var(--ivory);
+  transition: opacity 0.42s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dawn-intro.is-leaving .dawn-intro__stage {
+  opacity: 0;
+  transform: scale(0.96) translateY(-10px);
+}
+
+/* Architectural Gable-Arch SVG border that draws itself */
+.dawn-intro__arch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dawn-intro__arch-outer {
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dawn-intro__arch-inner {
+  stroke-dasharray: 1300;
+  stroke-dashoffset: 1300;
+  transition: stroke-dashoffset 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+.dawn-intro.is-ready .dawn-intro__arch-outer,
+.dawn-intro.is-ready .dawn-intro__arch-inner {
+  stroke-dashoffset: 0;
+}
+
+/* Small diamond crest at apex */
+.dawn-intro__apex {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4) rotate(45deg);
+  transition: opacity 0.55s ease 0.55s, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.55s;
+}
+
+.dawn-intro.is-ready .dawn-intro__apex {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Masked typographic reveals */
+.dawn-intro__mask {
+  overflow: hidden;
+  display: block;
+}
+
+.dawn-intro__overline {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--brass);
+  transform: translateY(115%);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.32s;
+  margin-bottom: 1rem;
+}
+
+.dawn-intro.is-ready .dawn-intro__overline {
+  transform: translateY(0);
+}
+
+.dawn-intro__script {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2.2rem, 6vw, 3.35rem);
+  line-height: 0.95;
+  color: var(--turmeric);
+  transform: translateY(110%);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s;
+}
+
+.dawn-intro.is-ready .dawn-intro__script {
+  transform: translateY(0);
+}
+
+.dawn-intro__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 6.2vw, 3.3rem);
+  line-height: 1.02;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  transform: translateY(110%);
+  transition: transform 0.88s cubic-bezier(0.16, 1, 0.3, 1) 0.54s;
+  margin-top: 0.25rem;
+}
+
+.dawn-intro.is-ready .dawn-intro__title {
+  transform: translateY(0);
+}
+
+.dawn-intro__rule {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+  margin: 1.35rem auto 1.15rem;
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.68s;
+}
+
+.dawn-intro.is-ready .dawn-intro__rule {
+  width: 140px;
+}
+
+.dawn-intro__sub {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(253, 248, 238, 0.66);
+  transform: translateY(120%);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.82s;
+}
+
+.dawn-intro.is-ready .dawn-intro__sub {
+  transform: translateY(0);
+}
+
+/* Hairline loading progress bar along the bottom */
+.dawn-intro__progress {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(1.75rem, 5vh, 2.75rem);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(253, 248, 238, 0.55);
+  transition: opacity 0.35s ease;
+}
+
+.dawn-intro.is-leaving .dawn-intro__progress {
+  opacity: 0;
+}
+
+.dawn-intro__track {
+  width: clamp(100px, 22vw, 180px);
+  height: 1px;
+  background: rgba(253, 248, 238, 0.16);
+  overflow: hidden;
+}
+
+.dawn-intro__bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--brass), var(--turmeric));
+  transition: width 2.1s cubic-bezier(0.35, 0.05, 0.2, 1);
+}
+
+.dawn-intro.is-ready .dawn-intro__bar {
+  width: 100%;
+}
+
+/* Refined top-right Skip pill */
+.dawn-intro__skip {
+  position: fixed;
+  top: clamp(1.25rem, 3.5vw, 2rem);
+  right: clamp(1.25rem, 3.5vw, 2.25rem);
+  z-index: 5;
+  background: rgba(253, 248, 238, 0.05);
+  color: rgba(253, 248, 238, 0.82);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 0.5rem 1.1rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.25s ease, color 0.25s ease, opacity 0.3s ease;
+}
+
+.dawn-intro__skip:hover {
+  border-color: var(--turmeric);
+  color: var(--turmeric);
+}
+
+.dawn-intro.is-leaving .dawn-intro__skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Small local preview pill on Smart Card page */
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--turmeric);
+  border: 1px solid rgba(249, 201, 28, 0.38);
+  background: rgba(249, 201, 28, 0.08);
+}
+.mode-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--turmeric);
+}
+.mode-pill--api {
+  color: #86efac;
+  border-color: rgba(134, 239, 172, 0.4);
+  background: rgba(134, 239, 172, 0.08);
+}
+.mode-pill--api::before {
+  background: #86efac;
+}
+
+/* Subtle Replay Intro button in Footer */
+.footer-replay-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: rgba(253, 248, 238, 0.72);
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+.footer-replay-btn:hover {
+  color: var(--turmeric);
+}
