@@ -20,10 +20,9 @@ rajas-dosa-house-web/
 │   ├── .env.example           # Copy to frontend/.env with Supabase keys
 │   ├── package.json
 │   └── vercel.json            # SPA routing for Vercel deployment
-├── backend/                   # Supabase PostgreSQL database layer
+└── backend/                   # Supabase PostgreSQL database layer
 │   ├── supabase/schema.sql    # Tables, RLS policies, SECURITY DEFINER RPCs
 │   └── README.md              # 3-step Supabase setup instructions
-└── android/                   # Android Capacitor wrapper folder (kept intact)
 ```
 
 ## Quick Start
