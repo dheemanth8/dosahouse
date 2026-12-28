@@ -218,7 +218,7 @@ export function MenuPage({
               </strong>
               <div style={{ fontSize: '0.86rem', color: 'rgba(253,248,238,0.78)', marginTop: '0.2rem' }}>
                 ₹{PARCEL_CHARGE}/- extra for each parcel · Show your Digital Smart Card at billing
-                for 10% OFF.
+                for 5% OFF (below ₹1,000) or 10% OFF (above ₹1,000).
               </div>
             </div>
             <Link to="/smart-card" className="btn btn--turmeric btn--sm">

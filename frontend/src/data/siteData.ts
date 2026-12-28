@@ -2,6 +2,11 @@ import type { MenuCategory, MenuChapter, MenuItem, SignatureDish, SiteSettings }
 
 export const PARCEL_CHARGE = 5;
 export const DEFAULT_DISCOUNT_PCT = 10;
+export const SMART_CARD_DISCOUNT_TIERS = [
+  { label: 'Below ₹1,000', discount: '5% OFF' },
+  { label: 'Above ₹1,000', discount: '10% OFF' },
+] as const;
+export const SMART_CARD_DISCOUNT_NOTE = 'Below ₹1,000: 5% OFF · Above ₹1,000: 10% OFF';
 
 export const SITE_SETTINGS: SiteSettings = {
   brand_name: "Raja's Dosa House",

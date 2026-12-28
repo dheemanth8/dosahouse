@@ -1463,6 +1463,38 @@ a {
   color: var(--turmeric);
   margin-top: 0.15rem;
 }
+.pc-discount-note {
+  margin-top: 0.55rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(253, 248, 238, 0.78);
+  line-height: 1.4;
+}
+.pc-discount-note strong {
+  color: var(--turmeric);
+  font-weight: 700;
+}
+.pc-tier-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0.9rem auto 0;
+  max-width: 490px;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 4px;
+  background: rgba(253, 248, 238, 0.06);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: rgba(253, 248, 238, 0.88);
+  text-align: center;
+}
+.pc-tier-note strong {
+  color: var(--turmeric);
+  font-weight: 700;
+}
 .pc-bottom {
   display: flex;
   justify-content: space-between;

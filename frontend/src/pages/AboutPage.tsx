@@ -50,7 +50,7 @@ export function AboutPage() {
                 <span>Dishes &amp; Brews</span>
               </div>
               <div className="pull-stat">
-                <strong>10%</strong>
+                <strong>5–10%</strong>
                 <span>Member Savings</span>
               </div>
             </div>

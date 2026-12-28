@@ -60,7 +60,7 @@ export function Header() {
 
           <div className="nav-actions">
             <Link to="/smart-card" className="btn btn--turmeric btn--sm">
-              Smart Card · 10%
+              Smart Card · 5–10%
             </Link>
             <button
               type="button"

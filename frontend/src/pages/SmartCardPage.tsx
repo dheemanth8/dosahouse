@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { SmartCardVisual } from '../components/SmartCardVisual';
-import { SITE_SETTINGS } from '../data/siteData';
+import { SITE_SETTINGS, SMART_CARD_DISCOUNT_TIERS } from '../data/siteData';
 import { animateNumber } from '../hooks/useMotion';
 import { STORAGE_MODE, lookupMemberByMobile } from '../lib/store';
 import type { SmartCardMember } from '../types';
@@ -121,6 +121,13 @@ export function SmartCardPage({
 
           <div>
             <SmartCardVisual member={member} entering />
+            <div className="pc-tier-note" role="note" aria-label="Smart Card discount tiers">
+              {SMART_CARD_DISCOUNT_TIERS.map((tier) => (
+                <span key={tier.label}>
+                  {tier.label}: <strong>{tier.discount}</strong>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>

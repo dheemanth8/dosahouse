@@ -11,7 +11,7 @@ export function SmartCardVisual({
 }) {
   const code = member ? member.rdh_code : 'RDH-XXXX';
   const name = member ? member.full_name : 'Your Name Here';
-  const since = member ? `Since ${formatDateShort(member.created_at)}` : 'Flat 10% Off Every Visit';
+  const since = member ? `Since ${formatDateShort(member.created_at)}` : '5%–10% Off Every Visit';
 
   return (
     <div className="physical-card-wrap">
@@ -38,12 +38,15 @@ export function SmartCardVisual({
               Digital Smart Card
             </div>
           </div>
-          <div className="pc-badge-10">10% OFF</div>
+          <div className="pc-badge-10">5%–10% OFF</div>
         </div>
 
         <div className="pc-middle">
           <div className="pc-label">Membership ID</div>
           <div className="pc-code tabular">{code}</div>
+          <div className="pc-discount-note">
+            Below ₹1,000: <strong>5% OFF</strong> · Above ₹1,000: <strong>10% OFF</strong>
+          </div>
         </div>
 
         <div className="pc-bottom">

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { SMART_CARD_DISCOUNT_NOTE } from '../data/siteData';
 import { StoreError, registerMember } from '../lib/store';
 import type { SmartCardMember } from '../types';
 
@@ -83,7 +84,7 @@ export function RegisterModal({
               Claim Your Smart Card
             </h2>
             <p style={{ margin: '0.3rem 0 0', fontSize: '0.84rem', color: 'rgba(253,248,238,0.75)' }}>
-              Flat 10% off every visit · Instant RDH-XXXX code
+              {SMART_CARD_DISCOUNT_NOTE} · Instant RDH-XXXX code
             </p>
           </div>
           <button type="button" className="modal-close" onClick={onClose} aria-label="Close registration modal">

@@ -343,6 +343,10 @@ body {
     font-size: 1.25rem;
     letter-spacing: 0.12em;
   }
+  .pc-discount-note {
+    font-size: 0.58rem;
+    margin-top: 0.4rem;
+  }
 
   .lookup-inline-bar {
     flex-direction: column;

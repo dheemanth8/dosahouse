@@ -246,7 +246,7 @@ export function HomePage({
                 className="btn btn--outline-light btn--sm"
                 style={{ background: 'rgba(42,13,13,0.45)', backdropFilter: 'blur(4px)' }}
               >
-                10% Smart Card
+                Smart Card · Up to 10%
               </Link>
             </div>
           </div>
@@ -282,7 +282,7 @@ export function HomePage({
                   <span>Crafted Plates &amp; Brews</span>
                 </div>
                 <div className="pull-stat">
-                  <strong>10%</strong>
+                  <strong>5–10%</strong>
                   <span>Smart Card Privilege</span>
                 </div>
                 <div className="pull-stat">
@@ -524,11 +524,13 @@ export function HomePage({
             <h2 className="display-lg" style={{ color: 'var(--ivory)', margin: '0.75rem 0 1.2rem' }}>
               One card.
               <br />
-              <em>10% off every bill.</em>
+              <em>Up to 10% off every bill.</em>
             </h2>
             <p className="lead-copy" style={{ color: 'rgba(253,248,238,0.78)', maxWidth: '44ch' }}>
               Register in 15 seconds for your personal RDH-XXXX digital Smart Card, or enter your
-              10-digit mobile number anytime to view your card and total visits.
+              10-digit mobile number anytime to view your card and total visits. Below ₹1,000 gets{' '}
+              <strong style={{ color: 'var(--turmeric)' }}>5% OFF</strong>; above ₹1,000 gets{' '}
+              <strong style={{ color: 'var(--turmeric)' }}>10% OFF</strong>.
             </p>
             <div
               style={{
