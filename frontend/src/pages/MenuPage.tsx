@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { VegMark } from '../components/Brand';
+import { MenuBook3D } from '../components/MenuBook3D';
+import { PageHero3D } from '../components/PageHero3D';
 import { MENU_CATEGORIES, MENU_ITEMS, PARCEL_CHARGE } from '../data/siteData';
 import { inr } from '../lib/format';
 
@@ -14,6 +17,7 @@ export function MenuPage({
   onCategoryChange: (cat: string) => void;
   onQueryChange: (q: string) => void;
 }) {
+  const [viewMode, setViewMode] = useState<'book' | 'list'>('book');
   const q = searchQuery.trim().toLowerCase();
   const filtered = MENU_ITEMS.filter((item) => {
     const matchCat = activeCategory === 'all' || item.category === activeCategory;
@@ -38,41 +42,16 @@ export function MenuPage({
 
   return (
     <div className="page-view">
-      <section className="page-hero-editorial">
-        <div className="container">
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'flex-end',
-              gap: '1.5rem',
-            }}
-          >
-            <div>
-              <div
-                style={{
-                  display: 'flex',
-                  gap: '1rem',
-                  alignItems: 'center',
-                  marginBottom: '0.85rem',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <span className="eyebrow">Seasonal Editorial Edition</span>
-                <VegMark />
-              </div>
-              <h1 className="display-xl">
-                THE <span className="editorial-italic">MENU.</span>
-              </h1>
-            </div>
-            <p className="lead-copy" style={{ maxWidth: '42ch' }}>
-              All 77 numbered classics from our house board plus the grand Mini Tiffin platter —
-              roasted fresh on seasoned iron tawas every morning and evening.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero3D
+        eyebrow="Seasonal Editorial Edition"
+        titleTop="THE"
+        titleBottom="MENU."
+        lead="All 77 numbered classics from our house board plus the grand Mini Tiffin platter — roasted fresh on seasoned iron tawas every morning and evening."
+        primaryPlate={{ src: '/images/mini-tiffin.jpg', alt: 'Mini Tiffin platter' }}
+        secondaryPlate={{ src: '/images/ghee-kaju-podi.jpg', alt: 'Ghee Kaju Podi Dosa' }}
+      >
+        <VegMark />
+      </PageHero3D>
 
       <div className="menu-toolbar">
         <div className="container menu-toolbar-inner">
@@ -99,12 +78,34 @@ export function MenuPage({
               onChange={(e) => onQueryChange(e.target.value)}
             />
           </label>
+          <div className="menu-view-toggle" role="group" aria-label="Menu view mode">
+            <button
+              type="button"
+              className={`menu-view-btn ${viewMode === 'book' ? 'is-active' : ''}`}
+              onClick={() => setViewMode('book')}
+            >
+              Book View
+            </button>
+            <button
+              type="button"
+              className={`menu-view-btn ${viewMode === 'list' ? 'is-active' : ''}`}
+              onClick={() => setViewMode('list')}
+            >
+              List View
+            </button>
+          </div>
         </div>
       </div>
 
       <section className="section section--ivory" style={{ paddingTop: 'clamp(2.5rem,5vw,4rem)' }}>
         <div className="container">
-          {!filtered.length ? (
+          {viewMode === 'book' ? (
+            <MenuBook3D
+              activeCategory={activeCategory}
+              searchQuery={searchQuery}
+              onCategoryChange={onCategoryChange}
+            />
+          ) : !filtered.length ? (
             <div className="menu-stage-enter" style={{ padding: '4rem 1rem', textAlign: 'center' }}>
               <p className="lead-copy">No dishes matched “{searchQuery}”.</p>
             </div>
@@ -118,7 +119,7 @@ export function MenuPage({
                       className={`spread ${idx % 2 === 1 ? 'spread--reverse' : ''}`}
                     >
                       <div className="spread-media">
-                        <div className="editorial-photo-wrap">
+                        <div className="editorial-photo-wrap tilt-3d-surface" data-tilt="6">
                           <img
                             src={item.image || '/images/hero-dosa.jpg'}
                             alt={item.name}

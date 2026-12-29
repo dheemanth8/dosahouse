@@ -1,0 +1,508 @@
+/* ============================================================================
+   3D DEPTH, FLIPPABLE SMART CARD, COVERFLOW CHAPTERS & AMBIENT PARALLAX
+   GPU-composited CSS 3D layered over the editorial heritage palette.
+   Zero external WebGL dependencies · Full prefers-reduced-motion support.
+   ============================================================================ */
+
+/* Ambient 3D floating particle field canvas */
+.ambient-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.rdh-club-band > .container,
+.smartcard-hero > .container,
+.chapters-intro > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ensure dark bands clip overflow cleanly for the 3D particle canvas */
+.rdh-club-band,
+.smartcard-hero,
+.chapters-intro {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating glowing brass/turmeric orb accents for atmospheric Z-depth */
+.rdh-club-band::after,
+.smartcard-hero::after {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -140px;
+  top: -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 201, 28, 0.14) 0%, rgba(212, 175, 55, 0.04) 42%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  animation: orbFloat3D 11s ease-in-out infinite alternate;
+}
+
+@keyframes orbFloat3D {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-36px, 28px, 0) scale(1.08); }
+}
+
+/* ============================================================================
+   INTERACTIVE 3D FLIPPABLE SMART CARD (FRONT + EMBOSSED BACK)
+   ============================================================================ */
+
+.physical-card-wrap {
+  perspective: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.card-3d-tilt-shell {
+  width: 100%;
+  max-width: 490px;
+  transform-style: preserve-3d;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  cursor: pointer;
+  outline: none;
+}
+
+.card-3d-tilt-shell:focus-visible {
+  outline: 2px solid var(--turmeric);
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+.card-3d-flipper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.586 / 1;
+  transform-style: preserve-3d;
+  transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-3d-tilt-shell.is-flipped .card-3d-flipper {
+  transform: rotateY(180deg);
+}
+
+/* Override base card box so both faces occupy exact 3D space */
+.card-3d-flipper .physical-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: auto;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 34px 68px -22px rgba(0, 0, 0, 0.62),
+    0 12px 26px -10px rgba(212, 175, 55, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Specular holographic foil reflection following pointer (--mx, --my) */
+.card-3d-flipper .physical-card-shine {
+  background: radial-gradient(
+    circle at var(--mx, 30%) var(--my, 24%),
+    rgba(249, 201, 28, 0.22) 0%,
+    rgba(255, 255, 255, 0.08) 22%,
+    transparent 56%
+  );
+  mix-blend-mode: screen;
+  z-index: 3;
+}
+
+/* True Z-depth embossed card elements (pop off the card surface!) */
+.card-3d-front .pc-top { transform: translateZ(20px); }
+.card-3d-front .pc-badge-10 {
+  transform: translateZ(32px);
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.55);
+}
+.card-3d-front .pc-middle { transform: translateZ(26px); }
+.card-3d-front .pc-code {
+  text-shadow: 0 4px 18px rgba(249, 201, 28, 0.3);
+}
+.card-3d-front .pc-bottom { transform: translateZ(18px); }
+.card-3d-front .physical-card-pattern { transform: translateZ(4px); }
+
+/* Back face of the Smart Card */
+.card-3d-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 !important;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 100%, rgba(212, 175, 55, 0.16), transparent 55%),
+    linear-gradient(155deg, #210808 0%, #3d1212 55%, #190606 100%) !important;
+}
+
+.card-3d-magstrip {
+  width: 100%;
+  height: 19%;
+  margin-top: 7%;
+  background: linear-gradient(90deg, #120606 0%, #2a1812 38%, #0e0404 70%, #26140f 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  position: relative;
+  z-index: 2;
+}
+
+.card-3d-back-body {
+  padding: 0.9rem 1.45rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  flex: 1;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  transform: translateZ(20px);
+}
+
+.card-3d-tier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.card-3d-tier-box {
+  background: rgba(253, 248, 238, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  text-align: center;
+}
+
+.card-3d-tier-box span {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(253, 248, 238, 0.72);
+}
+
+.card-3d-tier-box strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--turmeric);
+}
+
+.card-3d-sig-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(253, 248, 238, 0.92), rgba(240, 231, 210, 0.88));
+  color: var(--obsidian);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card-3d-back-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(253, 248, 238, 0.62);
+}
+
+.card-3d-flip-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(253, 248, 238, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  color: rgba(253, 248, 238, 0.85);
+  border-radius: 999px;
+  padding: 0.38rem 0.9rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.card-3d-flip-hint:hover {
+  background: rgba(249, 201, 28, 0.16);
+  border-color: var(--turmeric);
+  color: var(--turmeric);
+  transform: translateY(-2px);
+}
+
+.card-3d-flip-hint span[aria-hidden='true'] {
+  display: inline-block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-3d-flip-hint.is-flipped span[aria-hidden='true'] {
+  transform: rotate(180deg);
+}
+
+/* Gentle idle 3D float on homepage showcase card when not hovered */
+@keyframes cardIdleFloat {
+  0%, 100% { transform: translateY(0px) rotateX(1deg) rotateY(-1.5deg); }
+  50% { transform: translateY(-9px) rotateX(-1.5deg) rotateY(1.5deg); }
+}
+
+.card-3d-tilt-shell.is-floating:not(:hover):not(.is-flipped) {
+  animation: cardIdleFloat 6.5s ease-in-out infinite;
+}
+
+/* ============================================================================
+   HERO 3D DEPTH STAGE
+   ============================================================================ */
+
+.arch-hero-sticky {
+  perspective: 1400px;
+}
+
+.arch-hero-copy {
+  transform-style: preserve-3d;
+  text-shadow: 0 14px 40px rgba(20, 6, 6, 0.55);
+}
+
+.arch-hero-title {
+  transform: translateZ(34px);
+}
+
+.arch-hero-meta-tl,
+.arch-hero-meta-tr {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+   MANIFESTO MULTI-LAYER 3D PHOTO STACK ([data-depth-stage])
+   ============================================================================ */
+
+[data-depth-stage] {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.rdh-overlap-stack {
+  transform-style: preserve-3d;
+}
+
+.rdh-overlap-primary {
+  transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -8px), 0);
+  box-shadow: 0 34px 62px -28px rgba(42, 13, 13, 0.45);
+  transition:
+    clip-path 1.25s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+  will-change: transform, clip-path;
+}
+
+.rdh-overlap-secondary {
+  transform: translate3d(calc(var(--px, 0) * 18px), calc(var(--py, 0) * 14px), 38px);
+  box-shadow: 0 30px 58px -18px rgba(42, 13, 13, 0.5);
+  transition:
+    clip-path 1.25s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, clip-path;
+}
+
+.rdh-edition-stamp {
+  transform: translate3d(calc(var(--px, 0) * 24px), calc(var(--py, 0) * -16px), 62px) rotate(-2deg);
+  box-shadow: 0 22px 42px -14px rgba(42, 13, 13, 0.55);
+  transition:
+    clip-path 1.25s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, clip-path;
+}
+
+/* ============================================================================
+   3D TILT CARDS & SPECULAR GLARE SURFACES
+   ============================================================================ */
+
+.tilt-3d-surface {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+  will-change: transform;
+}
+
+.tilt-3d-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(249, 201, 28, 0.16) 0%,
+    transparent 55%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 4;
+}
+
+.tilt-3d-surface:hover::after {
+  opacity: 1;
+}
+
+.rdh-trio-arch-photo {
+  box-shadow: 0 36px 70px -28px rgba(42, 13, 13, 0.48);
+}
+
+.rdh-highway-panel {
+  box-shadow:
+    0 34px 72px -24px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(249, 201, 28, 0.18);
+  border-color: rgba(212, 175, 55, 0.42);
+}
+
+.rdh-rating-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(253, 248, 238, 0.94));
+  box-shadow: 0 28px 56px -26px rgba(42, 13, 13, 0.28);
+  border-radius: 3px;
+}
+
+.spread-media .editorial-photo-wrap {
+  box-shadow: 0 30px 60px -28px rgba(42, 13, 13, 0.4);
+  border-radius: 3px;
+}
+
+/* ============================================================================
+   3D COVERFLOW PERSPECTIVE ON MENU CHAPTERS RAIL
+   ============================================================================ */
+
+.chapters-sticky {
+  perspective: 1450px;
+}
+
+.chapters-rail {
+  transform-style: preserve-3d;
+}
+
+.chapter-card {
+  transform-style: preserve-3d;
+  box-shadow: 0 32px 60px -26px rgba(0, 0, 0, 0.6);
+  transition:
+    box-shadow 0.42s ease,
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.chapter-card:hover {
+  border-color: var(--turmeric);
+  box-shadow:
+    0 42px 80px -22px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(249, 201, 28, 0.25);
+}
+
+/* Tactile 3D lift on buttons & stats */
+.btn:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 14px 28px -12px rgba(42, 13, 13, 0.45);
+}
+.btn:active {
+  transform: translate3d(0, 0, 0) scale(0.985);
+}
+
+.pull-stat {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pull-stat:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+/* Mobile safety */
+@media (max-width: 767px) {
+  .card-3d-back-body {
+    padding: 0.65rem 0.95rem 0.85rem;
+    gap: 0.45rem;
+  }
+  .card-3d-tier-box {
+    padding: 0.38rem 0.5rem;
+  }
+  .card-3d-tier-box strong {
+    font-size: 0.78rem;
+  }
+  .card-3d-sig-strip {
+    font-size: 0.56rem;
+    padding: 0.3rem 0.55rem;
+  }
+  .card-3d-back-foot {
+    font-size: 0.5rem;
+  }
+}
+
+/* Cinematic video & live atmospheric steam/sunbeams overlays */
+.arch-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+  will-change: transform;
+}
+
+.cinematic-atmosphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cinematic-atmosphere--steam {
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+
+.cinematic-atmosphere--sunbeams {
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+/* Keep hero scrim & highway content crisp above video/atmosphere */
+.arch-hero-scrim {
+  z-index: 3;
+}
+.rdh-highway-shade {
+  z-index: 2;
+}
+.rdh-highway-inner {
+  position: relative;
+  z-index: 3;
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  .card-3d-tilt-shell.is-floating {
+    animation: none !important;
+  }
+  .rdh-club-band::after,
+  .smartcard-hero::after {
+    animation: none !important;
+  }
+  .rdh-overlap-primary,
+  .rdh-overlap-secondary,
+  .rdh-edition-stamp {
+    transform: none !important;
+  }
+}

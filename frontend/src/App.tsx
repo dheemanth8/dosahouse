@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { GeoPopup } from './components/GeoPopup';
+import { Global3DBackground } from './components/Global3DBackground';
 import { Header } from './components/Header';
 import { IntroOverlay } from './components/IntroOverlay';
 import { RegisterModal } from './components/RegisterModal';
@@ -170,6 +171,7 @@ function AppShell() {
 
   return (
     <>
+      <Global3DBackground />
       <IntroOverlay
         key={replayIntroKey}
         forceShow={replayIntroKey > 0}

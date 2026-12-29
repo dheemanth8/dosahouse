@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { Ambient3DField } from '../components/Ambient3DField';
 import { SmartCardVisual } from '../components/SmartCardVisual';
 import { SITE_SETTINGS, SMART_CARD_DISCOUNT_TIERS } from '../data/siteData';
 import { animateNumber } from '../hooks/useMotion';
@@ -48,6 +49,7 @@ export function SmartCardPage({
   return (
     <div className="page-view">
       <section className="smartcard-hero">
+        <Ambient3DField density={54} />
         <div className="container smartcard-grid">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
@@ -61,22 +63,18 @@ export function SmartCardPage({
               </span>
             </div>
 
-            <h1 className="display-lg" style={{ color: 'var(--ivory)' }}>
+            <h1 className="smartcard-anton-title">
               {member ? (
                 <>
                   Welcome,
                   <br />
-                  <span className="editorial-italic" style={{ color: 'var(--turmeric)' }}>
-                    {member.full_name.split(' ')[0]}.
-                  </span>
+                  <span>{member.full_name.split(' ')[0]}.</span>
                 </>
               ) : (
                 <>
-                  Check Your
+                  Smart
                   <br />
-                  <span className="editorial-italic" style={{ color: 'var(--turmeric)' }}>
-                    Smart Card.
-                  </span>
+                  <span>Card.</span>
                 </>
               )}
             </h1>

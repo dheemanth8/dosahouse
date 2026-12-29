@@ -53,18 +53,41 @@ export function useViewMotion(rootRef: RefObject<HTMLElement | null>, depKey: st
           const py = (e.clientY - r.top) / r.height;
           const rx = (0.5 - py) * strength;
           const ry = (px - 0.5) * strength;
-          el.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          el.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -4px, 0)`;
           el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
           el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
         };
         const onLeave = () => {
-          el.style.transform = 'rotateX(0deg) rotateY(0deg)';
+          el.style.transform = '';
+          el.style.setProperty('--mx', '50%');
+          el.style.setProperty('--my', '50%');
         };
         el.addEventListener('mousemove', onMove);
         el.addEventListener('mouseleave', onLeave);
         cleanups.push(() => {
           el.removeEventListener('mousemove', onMove);
           el.removeEventListener('mouseleave', onLeave);
+        });
+      });
+
+      const depthStages = Array.from(rootEl.querySelectorAll<HTMLElement>('[data-depth-stage]'));
+      depthStages.forEach((stage) => {
+        const onMove = (e: MouseEvent) => {
+          const r = stage.getBoundingClientRect();
+          const px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+          const py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+          stage.style.setProperty('--px', px.toFixed(3));
+          stage.style.setProperty('--py', py.toFixed(3));
+        };
+        const onLeave = () => {
+          stage.style.setProperty('--px', '0');
+          stage.style.setProperty('--py', '0');
+        };
+        stage.addEventListener('mousemove', onMove);
+        stage.addEventListener('mouseleave', onLeave);
+        cleanups.push(() => {
+          stage.removeEventListener('mousemove', onMove);
+          stage.removeEventListener('mouseleave', onLeave);
         });
       });
     }

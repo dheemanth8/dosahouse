@@ -29,6 +29,7 @@ export interface SignatureDish {
   tag: string;
   desc: string;
   image: string;
+  video?: string;
   cat: string;
 }
 
@@ -39,6 +40,7 @@ export interface MenuChapter {
   timing: string;
   desc: string;
   image: string;
+  video?: string;
   cat: string;
 }
 

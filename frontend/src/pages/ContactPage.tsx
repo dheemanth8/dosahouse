@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
+import { PageHero3D } from '../components/PageHero3D';
 import { SITE_SETTINGS } from '../data/siteData';
 import { generateQrMatrix } from '../lib/qr';
 import { submitContactMessage } from '../lib/store';
@@ -36,18 +37,14 @@ export function ContactPage({ onToast }: { onToast: (msg: string, kind: 'success
 
   return (
     <div className="page-view">
-      <section className="page-hero-editorial">
-        <div className="container">
-          <div className="eyebrow">Visit Us · NH-40 Corridor</div>
-          <h1 className="display-xl" style={{ marginTop: '0.75rem' }}>
-            VISIT <span className="editorial-italic">RAJA’S.</span>
-          </h1>
-          <p className="lead-copy" style={{ maxWidth: '50ch', marginTop: '1.25rem' }}>
-            Indoor and outdoor seating along the Hyderabad–Tirupati pilgrimage highway in Allagadda.
-            Come hungry early, or pause for evening tiffins.
-          </p>
-        </div>
-      </section>
+      <PageHero3D
+        eyebrow="Visit Us · NH-40 Corridor"
+        titleTop="VISIT"
+        titleBottom="RAJA’S."
+        lead="Indoor and outdoor seating along the Hyderabad–Tirupati pilgrimage highway in Allagadda. Come hungry early, or pause for evening tiffins."
+        primaryPlate={{ src: '/images/filter-coffee.jpg', alt: 'South Indian Filter Coffee' }}
+        secondaryPlate={{ src: '/images/hero-dosa.jpg', alt: 'Golden Ghee Roast Dosa' }}
+      />
 
       <section className="section section--ivory">
         <div className="container contact-grid">

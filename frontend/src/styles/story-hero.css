@@ -1,0 +1,359 @@
+/* ============================================================================
+   UNIFIED 3D STORY HERO, SUBPAGE HEROES & MASCOT SPICE-BURST INTRO
+   Raja's Dosa House palette: Warm Ivory (#FDF8EE), Pure White (#FFFFFF),
+   Obsidian Maroon (#2A0D0D), Guntur Chilli Red (#B51812), Turmeric (#F9C91C).
+   High-contrast readability guaranteed on every single page.
+   ============================================================================ */
+
+/* ==================== 1. HOME 3D STORY HERO ==================== */
+.story-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: calc(var(--header-h) + 4rem) 1.5rem clamp(4rem, 7vh, 5.5rem);
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fdf8ee 68%, #f8eed9 100%);
+  color: #2a0d0d;
+  border-bottom: 1px solid rgba(42, 13, 13, 0.08);
+  overflow: hidden; /* Keeps tumbling assets cleanly inside the hero so Section 2 text is never covered */
+  z-index: 6;
+}
+
+.story-hero__spice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.story-hero__meta {
+  position: absolute;
+  top: calc(var(--header-h) + 1rem);
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  z-index: 8;
+  pointer-events: none;
+  color: #2a0d0d;
+}
+
+.story-hero__type {
+  position: relative;
+  z-index: 7; /* Always crisp & readable — framed cleanly by outer floating ingredients */
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.story-hero__kicker {
+  font-family: 'Plus Jakarta Sans', var(--font-body);
+  font-size: clamp(0.7rem, 1vw, 0.84rem);
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #b51812;
+  margin-bottom: 0.55rem;
+}
+
+.story-hero__headline {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(4.6rem, 15.5vw, 13.8rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  color: #b51812;
+  text-transform: uppercase;
+  margin: 0;
+  user-select: none;
+  text-shadow: 0 22px 54px rgba(181, 24, 18, 0.08);
+}
+
+.story-hero__headline span {
+  display: block;
+  color: #2a0d0d;
+}
+
+.story-hero__cta-wrap {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(1rem, 2.5vh, 1.8rem);
+  text-align: center;
+}
+
+.story-hero__sub {
+  font-family: 'Plus Jakarta Sans', var(--font-body);
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
+  line-height: 1.55;
+  color: #361b1b;
+  max-width: 44ch;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(42, 13, 13, 0.1);
+  box-shadow: 0 12px 30px -18px rgba(42, 13, 13, 0.28);
+}
+
+.story-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.2rem;
+}
+
+/* Floating cutouts layer */
+.story-hero__float-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 5;
+}
+
+.story-hero__asset {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.story-hero__cutout {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 28px 34px rgba(42, 13, 13, 0.16));
+  user-select: none;
+}
+
+.story-hero__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 30px rgba(42, 13, 13, 0.2));
+  user-select: none;
+}
+
+.story-hero__medallion {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  box-shadow:
+    0 34px 58px -22px rgba(42, 13, 13, 0.42),
+    0 0 0 2px rgba(212, 175, 55, 0.58);
+  background: #fdf8ee;
+}
+
+.story-hero__medallion.is-center {
+  aspect-ratio: 4 / 4.4;
+  border-radius: 999px 999px 28px 28px;
+}
+
+.story-hero__medallion img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.story-hero__scroll-cue {
+  position: absolute;
+  bottom: 1.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #5c2f2f;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.story-hero__scroll-line {
+  width: 1.5px;
+  height: 30px;
+  background: linear-gradient(to bottom, #b51812, transparent);
+  animation: scrollLinePulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollLinePulse {
+  0%, 100% { transform: scaleY(0.7); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Stacking discipline so falling assets glide over Section 2 smoothly */
+.rdh-manifesto {
+  position: relative;
+  z-index: 4;
+  padding-top: clamp(5rem, 9vw, 8rem);
+}
+
+.rdh-trio-track {
+  position: relative;
+  z-index: 7;
+}
+
+/* ==================== 2. REUSABLE SUBPAGE 3D HERO ==================== */
+.page-hero-3d {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(3rem, 6vw, 5rem));
+  padding-bottom: clamp(2.8rem, 5vw, 4.2rem);
+  background: radial-gradient(circle at 50% 25%, #ffffff 0%, #fdf8ee 72%, #f6ebd4 100%);
+  color: #2a0d0d;
+  border-bottom: 1px solid rgba(42, 13, 13, 0.1);
+  overflow: hidden;
+  z-index: 4;
+}
+
+.page-hero-3d.is-dark {
+  background: radial-gradient(circle at 50% 20%, #3d1414 0%, #2a0d0d 65%, #1d0808 100%);
+  color: #fdf8ee;
+  border-bottom-color: rgba(212, 175, 55, 0.25);
+}
+
+.page-hero-3d__inner {
+  position: relative;
+  z-index: 6;
+  max-width: 780px;
+}
+
+.page-hero-3d__title {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.6rem, 10vw, 7.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #b51812;
+  margin: 0.65rem 0 0;
+}
+
+.page-hero-3d__title span {
+  color: #2a0d0d;
+}
+
+.page-hero-3d.is-dark .page-hero-3d__title {
+  color: #f9c91c;
+}
+
+.page-hero-3d.is-dark .page-hero-3d__title span {
+  color: #fdf8ee;
+}
+
+.page-hero-3d__lead {
+  font-family: 'Plus Jakarta Sans', var(--font-body);
+  font-size: clamp(0.95rem, 1.35vw, 1.1rem);
+  line-height: 1.65;
+  color: #3f2222;
+  max-width: 52ch;
+  margin: 1.15rem 0 0;
+}
+
+.page-hero-3d.is-dark .page-hero-3d__lead {
+  color: rgba(253, 248, 238, 0.86);
+}
+
+.page-hero-3d__extra {
+  margin-top: 1.4rem;
+}
+
+.page-hero-3d__float {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.page-hero-3d__asset {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  opacity: 0.96;
+}
+
+/* Bold Anton heading on SmartCardPage */
+.smartcard-anton-title {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.4rem, 7.2vw, 6.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  margin: 0;
+}
+
+.smartcard-anton-title span {
+  color: var(--turmeric);
+}
+
+/* Guarantee high-contrast text on Highway panel & Menu toolbar */
+.rdh-highway-panel {
+  background: rgba(34, 10, 10, 0.84) !important;
+  backdrop-filter: blur(12px);
+}
+.rdh-highway-facts span {
+  color: #fdf8ee;
+  border-color: rgba(249, 201, 28, 0.42);
+}
+
+.site-header.is-light .mobile-menu-btn {
+  color: #2a0d0d;
+  border-color: #2a0d0d;
+}
+.site-header.is-scrolled .mobile-menu-btn {
+  color: #fdf8ee;
+  border-color: rgba(253, 248, 238, 0.5);
+}
+
+/* ==================== 3. MOBILE POLISH ==================== */
+@media (max-width: 767px) {
+  .story-hero {
+    min-height: 92svh;
+    padding-top: calc(var(--header-h) + 4.5rem);
+  }
+  .story-hero__meta {
+    justify-content: center;
+    top: calc(var(--header-h) + 0.75rem);
+  }
+  .story-hero__headline {
+    font-size: clamp(3.8rem, 19vw, 6.2rem);
+    line-height: 0.88;
+  }
+  .story-hero__sub {
+    font-size: 0.86rem;
+    max-width: 34ch;
+  }
+  .story-hero__asset {
+    opacity: 0.9;
+  }
+  .page-hero-3d__float {
+    opacity: 0.45;
+  }
+}

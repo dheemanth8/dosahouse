@@ -147,6 +147,7 @@ export const SIGNATURE_TRIO: SignatureDish[] = [
     tag: 'The #1 House Craze',
     desc: 'Slow-simmered short-grain rice and moong dal crowned with pooling desi ghee, toasted whole cashews, cracked pepper, and fragrant curry leaves. Add a crisp medu vada for ₹90.',
     image: '/images/ghee-pongal.jpg',
+    video: '/videos/ghee-pongal.mp4',
     cat: 'pongal',
   },
   {
@@ -157,6 +158,7 @@ export const SIGNATURE_TRIO: SignatureDish[] = [
     tag: 'Signature Icon',
     desc: 'A lacy golden crepe seared with stone-ground fiery terracotta podi, generous pure ghee, and golden roasted cashew halves — served with three fresh house chutneys and sambar.',
     image: '/images/ghee-kaju-podi.jpg',
+    video: '/videos/ghee-kaju-podi.mp4',
     cat: 'dosas',
   },
   {
@@ -167,6 +169,7 @@ export const SIGNATURE_TRIO: SignatureDish[] = [
     tag: 'Breakfast Ritual',
     desc: 'Two feather-soft steamed rice idlis paired with one crackling medu vada, generously soaked in steaming amber drumstick sambar and finished with warm ghee.',
     image: '/images/sambar-idly-vada.jpg',
+    video: '/videos/sambar-idly-vada.mp4',
     cat: 'idly-vada',
   },
 ];
@@ -179,6 +182,7 @@ export const MENU_CHAPTERS: MenuChapter[] = [
     timing: 'Morning Only',
     desc: 'Focused sunrise batches of silky rice-dal Pongal enriched with ghee, cashews, and black pepper.',
     image: '/images/ghee-pongal.jpg',
+    video: '/videos/ghee-pongal.mp4',
     cat: 'pongal',
   },
   {
@@ -188,6 +192,7 @@ export const MENU_CHAPTERS: MenuChapter[] = [
     timing: 'All Day',
     desc: 'From classic Plain and Masala Roast to fiery Ghee Kaju Podi, Cheese, Paneer, and street-style Cut Dosas.',
     image: '/images/ghee-kaju-podi.jpg',
+    video: '/videos/ghee-kaju-podi.mp4',
     cat: 'dosas',
   },
   {
@@ -206,6 +211,7 @@ export const MENU_CHAPTERS: MenuChapter[] = [
     timing: 'Morning & All Day',
     desc: 'Steamed rice idlis, crackling medu vadas, and comforting amber sambar pairings made daily.',
     image: '/images/sambar-idly-vada.jpg',
+    video: '/videos/sambar-idly-vada.mp4',
     cat: 'idly-vada',
   },
   {

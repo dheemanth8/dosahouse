@@ -1,26 +1,23 @@
 import { Link } from 'react-router-dom';
+import { PageHero3D } from '../components/PageHero3D';
 import { SITE_SETTINGS } from '../data/siteData';
 
 export function AboutPage() {
   return (
     <div className="page-view">
-      <section className="page-hero-editorial">
-        <div className="container">
-          <div className="eyebrow">Our Heritage · Est. {SITE_SETTINGS.established_year}</div>
-          <h1 className="display-xl" style={{ marginTop: '0.75rem' }}>
-            THE <span className="editorial-italic">STORY.</span>
-          </h1>
-          <p className="lead-copy" style={{ maxWidth: '52ch', marginTop: '1.5rem' }}>
-            A focused, pure vegetarian South Indian dining house shaped by morning devotion, honest
-            ingredients, and Andhra hospitality.
-          </p>
-        </div>
-      </section>
+      <PageHero3D
+        eyebrow={`Our Heritage · Est. ${SITE_SETTINGS.established_year}`}
+        titleTop="OUR"
+        titleBottom="STORY."
+        lead="A focused, pure vegetarian South Indian dining house shaped by morning devotion, honest ingredients, and Andhra hospitality."
+        primaryPlate={{ src: '/images/sambar-idly-vada.jpg', alt: 'Sambar Idly Vada' }}
+        secondaryPlate={{ src: '/images/ghee-pongal.jpg', alt: 'Pure Ghee Pongal' }}
+      />
 
       <section className="section section--ivory">
         <div className="container editorial-intro-grid">
           <div data-reveal="clip">
-            <div className="editorial-photo-wrap editorial-photo-wrap--tall">
+            <div className="editorial-photo-wrap editorial-photo-wrap--tall tilt-3d-surface" data-tilt="6">
               <img
                 src="/images/sambar-idly-vada.jpg"
                 alt="Sambar Idly Vada prepared fresh daily"
@@ -84,7 +81,7 @@ export function AboutPage() {
               warm plates ready on arrival.
             </p>
           </div>
-          <div className="tirumala-hero-frame" data-reveal="clip">
+          <div className="tirumala-hero-frame tilt-3d-surface" data-reveal="clip" data-tilt="4">
             <img
               src="/images/tirumala-highway.jpg"
               alt="NH-40 highway route towards Tirumala"

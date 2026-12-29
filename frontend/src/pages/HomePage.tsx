@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLink, GableCrest, OrganicFlower, VegMark } from '../components/Brand';
+import { Ambient3DField } from '../components/Ambient3DField';
+import { ArrowLink, GableCrest, OrganicFlower } from '../components/Brand';
+import { CinematicAtmosphere } from '../components/CinematicAtmosphere';
 import { SmartCardVisual } from '../components/SmartCardVisual';
+import { StoryHero3D } from '../components/StoryHero3D';
 import { MENU_CHAPTERS, SIGNATURE_TRIO, SITE_SETTINGS, getRatingMeta } from '../data/siteData';
 import { prefersReducedMotion } from '../hooks/useMotion';
 
@@ -13,10 +16,6 @@ export function HomePage({
   onSelectCategory: (cat: string) => void;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const archTrackRef = useRef<HTMLElement>(null);
-  const archFrameRef = useRef<HTMLDivElement>(null);
-  const archImgRef = useRef<HTMLImageElement>(null);
-  const archCopyRef = useRef<HTMLDivElement>(null);
   const trioTrackRef = useRef<HTMLElement>(null);
   const chTrackRef = useRef<HTMLDivElement>(null);
   const chRailRef = useRef<HTMLDivElement>(null);
@@ -51,7 +50,6 @@ export function HomePage({
     let rafId = 0;
 
     // Continuous damped interpolation state (lerp) for silky, zero-jank motion
-    let archCur = 0;
     let trioCur = 0;
     let chCur = 0;
     const parallaxCur = parallaxEls.map(() => 0);
@@ -62,14 +60,6 @@ export function HomePage({
     const computeTargets = () => {
       const vh = Math.max(window.innerHeight, 600);
       const vw = window.innerWidth;
-
-      let archTarget = 0;
-      const archTrack = archTrackRef.current;
-      if (archTrack) {
-        const rect = archTrack.getBoundingClientRect();
-        const scrollable = Math.max(1, archTrack.offsetHeight - vh);
-        archTarget = clamp01(-rect.top / scrollable);
-      }
 
       let trioTarget = 0;
       const trioTrack = trioTrackRef.current;
@@ -94,41 +84,17 @@ export function HomePage({
         return centerDist * amt;
       });
 
-      return { vw, archTarget, trioTarget, chTarget, parallaxTargets };
+      return { vw, trioTarget, chTarget, parallaxTargets };
     };
 
     const applyFrame = () => {
-      const { vw, archTarget, trioTarget, chTarget, parallaxTargets } = computeTargets();
+      const { vw, trioTarget, chTarget, parallaxTargets } = computeTargets();
       const smooth = 0.11;
 
-      archCur = lerp(archCur, archTarget, smooth);
       trioCur = lerp(trioCur, trioTarget, smooth);
       chCur = lerp(chCur, chTarget, smooth);
 
-      // 1. GPU-composited Gable-Arch reveal (clip-path, zero layout reflow!)
-      const archFrame = archFrameRef.current;
-      const archTrack = archTrackRef.current;
-      if (archTrack && archFrame && vw > 767) {
-        const eased = 1 - Math.pow(1 - archCur, 2.2);
-        const topPct = 18 * (1 - eased);
-        const sidePct = Math.max(0, Math.min(24, ((vw - Math.min(vw * 0.64, 780)) / (2 * vw)) * 100)) * (1 - eased);
-        const radiusPx = 320 * (1 - eased);
-
-        archFrame.style.clipPath = `inset(${topPct.toFixed(2)}% ${sidePct.toFixed(2)}% 0% ${sidePct.toFixed(2)}% round ${radiusPx.toFixed(1)}px ${radiusPx.toFixed(1)}px 0 0)`;
-
-        if (archImgRef.current) {
-          archImgRef.current.style.transform = `scale(${(1.14 - eased * 0.14).toFixed(4)})`;
-        }
-        if (archCopyRef.current) {
-          archCopyRef.current.style.transform = `translate3d(0, ${(-eased * 28).toFixed(2)}px, 0)`;
-        }
-      } else if (archFrame) {
-        archFrame.style.clipPath = '';
-        if (archImgRef.current) archImgRef.current.style.transform = '';
-        if (archCopyRef.current) archCopyRef.current.style.transform = '';
-      }
-
-      // 2. Smooth Signature Trio progress & switching
+      // Smooth Signature Trio progress & switching
       if (vw > 767) {
         if (trioFillRef.current) {
           trioFillRef.current.style.transform = `scaleX(${trioCur.toFixed(4)})`;
@@ -137,7 +103,7 @@ export function HomePage({
         if (idx !== currentIdxRef.current) switchDish(idx);
       }
 
-      // 3. Smooth horizontal glide across Menu Chapters rail
+      // 3. Smooth horizontal glide + 3D Coverflow perspective across Menu Chapters rail
       const chRail = chRailRef.current;
       if (chRail && vw > 767) {
         const maxShift = Math.max(0, chRail.scrollWidth - vw + vw * 0.08);
@@ -145,13 +111,26 @@ export function HomePage({
         if (chFillRef.current) {
           chFillRef.current.style.transform = `scaleX(${chCur.toFixed(4)})`;
         }
+        const cards = chRail.querySelectorAll<HTMLElement>('.chapter-card');
+        const vpCenter = vw * 0.5;
+        cards.forEach((card) => {
+          const r = card.getBoundingClientRect();
+          const cardCenter = r.left + r.width * 0.5;
+          const norm = Math.max(-1.4, Math.min(1.4, (cardCenter - vpCenter) / (vw * 0.55)));
+          const ry = -norm * 16;
+          const tz = (1 - Math.min(1, Math.abs(norm))) * 46;
+          const sc = 0.94 + (1 - Math.min(1, Math.abs(norm))) * 0.06;
+          card.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        });
       } else if (chRail) {
         chRail.style.transform = '';
+        chRail.querySelectorAll<HTMLElement>('.chapter-card').forEach((card) => {
+          card.style.transform = '';
+        });
       }
 
       // 4. Smooth vertical parallax on NH-40 highway photograph
       let moving =
-        Math.abs(archTarget - archCur) > 0.0005 ||
         Math.abs(trioTarget - trioCur) > 0.0005 ||
         Math.abs(chTarget - chCur) > 0.0005;
 
@@ -174,7 +153,6 @@ export function HomePage({
 
     // Snap initial values cleanly on mount so there's no swoop from 0
     const init = computeTargets();
-    archCur = init.archTarget;
     trioCur = init.trioTarget;
     chCur = init.chTarget;
     init.parallaxTargets.forEach((v, i) => {
@@ -207,56 +185,8 @@ export function HomePage({
 
   return (
     <div className="page-view" ref={rootRef}>
-      {/* ==================== 1. PINNED GABLE-ARCH HERO ==================== */}
-      <section className="arch-hero-track" ref={archTrackRef} aria-label="Raja's Dosa House Hero">
-        <div className="arch-hero-sticky">
-          <div className="arch-hero-meta-tl">
-            <VegMark label="100% Pure Vegetarian" />
-          </div>
-          <div className="arch-hero-meta-tr">
-            <span className="eyebrow">Est. {SITE_SETTINGS.established_year} · Allagadda</span>
-          </div>
-
-          <div className="arch-hero-frame" ref={archFrameRef}>
-            <img
-              ref={archImgRef}
-              src="/images/hero-dosa.jpg"
-              alt="Crisp golden South Indian ghee roast dosa plated with house chutneys and steaming sambar"
-            />
-            <div className="arch-hero-scrim" aria-hidden="true" />
-          </div>
-
-          <div className="arch-hero-copy" ref={archCopyRef}>
-            <div className="arch-hero-kicker">NH-40 · Morning &amp; Evening Tiffins</div>
-            <h1 className="arch-hero-title">
-              Morning Ghee.
-              <br />
-              <em>Cast-Iron</em> Craft.
-            </h1>
-            <p className="arch-hero-sub">
-              Pure vegetarian South Indian tiffins served fresh every morning and evening — from ghee
-              pongal to crisp hot dosas.
-            </p>
-            <div className="arch-hero-actions">
-              <Link to="/menu" className="btn btn--turmeric btn--sm">
-                Explore Menu
-              </Link>
-              <Link
-                to="/smart-card"
-                className="btn btn--outline-light btn--sm"
-                style={{ background: 'rgba(42,13,13,0.45)', backdropFilter: 'blur(4px)' }}
-              >
-                Smart Card · Up to 10%
-              </Link>
-            </div>
-          </div>
-
-          <div className="arch-scroll-hint" aria-hidden="true">
-            <span>Scroll</span>
-            <span className="arch-scroll-bar" />
-          </div>
-        </div>
-      </section>
+      {/* ==================== 1. VIRAL 3D FLOATING STORY HERO ==================== */}
+      <StoryHero3D />
 
       {/* ==================== 2. HOUSE MANIFESTO ==================== */}
       <section className="rdh-manifesto">
@@ -296,7 +226,7 @@ export function HomePage({
               </div>
             </div>
 
-            <div className="rdh-overlap-stack" data-reveal="clip" data-delay="1">
+            <div className="rdh-overlap-stack" data-reveal="clip" data-delay="1" data-depth-stage="">
               <div className="rdh-overlap-primary">
                 <img
                   src="/images/ghee-kaju-podi.jpg"
@@ -348,15 +278,31 @@ export function HomePage({
             </div>
 
             <div className="rdh-trio-stage">
-              <div className="rdh-trio-arch-photo">
-                {SIGNATURE_TRIO.map((d, i) => (
-                  <img
-                    key={d.idx}
-                    className={`rdh-trio-img-layer ${trioIdx === i ? 'is-active' : ''}`}
-                    src={d.image}
-                    alt={d.name}
-                  />
-                ))}
+              <div className="rdh-trio-arch-photo tilt-3d-surface" data-tilt="8">
+                {SIGNATURE_TRIO.map((d, i) =>
+                  d.video ? (
+                    <video
+                      key={d.idx}
+                      className={`rdh-trio-img-layer ${trioIdx === i ? 'is-active' : ''}`}
+                      src={d.video}
+                      poster={d.image}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={d.name}
+                    />
+                  ) : (
+                    <img
+                      key={d.idx}
+                      className={`rdh-trio-img-layer ${trioIdx === i ? 'is-active' : ''}`}
+                      src={d.image}
+                      alt={d.name}
+                    />
+                  ),
+                )}
+                <CinematicAtmosphere variant="steam" />
               </div>
 
               <div className={`rdh-trio-copy ${swapping ? 'is-swapping' : ''}`}>
@@ -391,16 +337,22 @@ export function HomePage({
 
       {/* ==================== 4. FULL-BLEED NH-40 TIRUMALA HIGHWAY BAND ==================== */}
       <section className="rdh-highway-band">
-        <img
-          src="/images/tirumala-highway.jpg"
-          alt="Early morning sunrise along the NH-40 highway towards Tirumala"
+        <video
+          src="/videos/tirumala-highway.mp4"
+          poster="/images/tirumala-highway.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
           className="rdh-highway-bg"
           data-parallax="34"
-          loading="lazy"
+          aria-label="Early morning sunrise along the NH-40 highway towards Tirumala"
         />
+        <CinematicAtmosphere variant="sunbeams" />
         <div className="rdh-highway-shade" aria-hidden="true" />
         <div className="container rdh-highway-inner">
-          <div className="rdh-highway-panel" data-reveal="">
+          <div className="rdh-highway-panel tilt-3d-surface" data-reveal="" data-tilt="5">
             <div className="eyebrow eyebrow--turmeric">03 · Stop #01 on NH-40</div>
             <h2 className="display-md" style={{ color: 'var(--ivory)', margin: '0.75rem 0 1rem' }}>
               Hyderabad to Tirupati.
@@ -452,6 +404,7 @@ export function HomePage({
       {/* ==================== 5. PINNED HORIZONTAL MENU CHAPTERS ==================== */}
       <section aria-label="Menu chapters">
         <div className="chapters-intro">
+          <Ambient3DField density={34} />
           <div
             className="container"
             style={{
@@ -517,6 +470,7 @@ export function HomePage({
 
       {/* ==================== 6. SMART CARD MEMBERSHIP CLUB ==================== */}
       <section className="rdh-club-band">
+        <Ambient3DField density={52} />
         <OrganicFlower className="rdh-club-watermark" stroke="#D4AF37" />
         <div className="container rdh-club-grid">
           <div data-reveal="">
@@ -567,7 +521,7 @@ export function HomePage({
       {/* ==================== 7. RATINGS & FINAL INVITATION ==================== */}
       <section className="rdh-closing-band">
         <div className="container rdh-closing-grid" data-reveal="">
-          <div className="rdh-rating-card">
+          <div className="rdh-rating-card tilt-3d-surface" data-tilt="8">
             <div className="eyebrow">{rating.source}</div>
             <div className="rdh-rating-num tabular">
               {rating.value}

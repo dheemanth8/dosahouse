@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../hooks/useMotion';
 
-export const INTRO_SESSION_KEY = 'rdh_dawn_intro_seen_v3';
+export const INTRO_SESSION_KEY = 'rdh_luxury_intro_seen_v6';
 
 function shouldPlayIntro(forceShow: boolean): boolean {
   if (typeof window === 'undefined') return false;
@@ -26,142 +26,105 @@ export function IntroOverlay({
   const [visible, setVisible] = useState<boolean>(() => shouldPlayIntro(forceShow));
   const [ready, setReady] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [videoAvailable, setVideoAvailable] = useState(false);
+  const leavingRef = useRef(false);
+  const endTimerRef = useRef<number | null>(null);
   const onDoneRef = useRef(onDone);
-  const skipTimerRef = useRef<number | null>(null);
   onDoneRef.current = onDone;
+
+  const triggerExit = () => {
+    if (leavingRef.current) return;
+    leavingRef.current = true;
+    setLeaving(true);
+    document.body.classList.remove('no-scroll');
+    if (endTimerRef.current !== null) window.clearTimeout(endTimerRef.current);
+    endTimerRef.current = window.setTimeout(() => {
+      setVisible(false);
+      setReady(false);
+      setLeaving(false);
+      leavingRef.current = false;
+      onDoneRef.current?.();
+    }, 950);
+  };
 
   useEffect(() => {
     if (!visible) return;
-
     const params = new URLSearchParams(window.location.search);
     const replay = forceShow || params.get('intro') === '1';
 
     document.body.classList.add('no-scroll');
-
-    const tReady = window.setTimeout(() => {
-      setReady(true);
-      if (!replay) {
-        try {
-          sessionStorage.setItem(INTRO_SESSION_KEY, '1');
-        } catch {
-          // ignore
-        }
+    if (!replay) {
+      try {
+        sessionStorage.setItem(INTRO_SESSION_KEY, '1');
+      } catch {
+        // ignore
       }
-    }, 60);
+    }
 
-    const tLeave = window.setTimeout(() => {
-      setLeaving(true);
-      document.body.classList.remove('no-scroll');
-    }, 2400);
-
-    const tEnd = window.setTimeout(() => {
-      setVisible(false);
-      setReady(false);
-      setLeaving(false);
-      onDoneRef.current?.();
-    }, 3650);
+    const tReady = window.setTimeout(() => setReady(true), 60);
+    const tExit = window.setTimeout(() => {
+      if (!videoAvailable) triggerExit();
+    }, 2250);
 
     return () => {
       window.clearTimeout(tReady);
-      window.clearTimeout(tLeave);
-      window.clearTimeout(tEnd);
-      if (skipTimerRef.current !== null) {
-        window.clearTimeout(skipTimerRef.current);
-        skipTimerRef.current = null;
-      }
+      window.clearTimeout(tExit);
+      if (endTimerRef.current !== null) window.clearTimeout(endTimerRef.current);
       document.body.classList.remove('no-scroll');
     };
-  }, [forceShow, visible]);
+  }, [forceShow, visible, videoAvailable]);
 
   if (!visible) return null;
 
-  const handleSkip = () => {
-    if (leaving) return;
-    setLeaving(true);
-    document.body.classList.remove('no-scroll');
-    if (skipTimerRef.current !== null) window.clearTimeout(skipTimerRef.current);
-    skipTimerRef.current = window.setTimeout(() => {
-      setVisible(false);
-      setReady(false);
-      setLeaving(false);
-      onDoneRef.current?.();
-    }, 1220);
-  };
-
   return (
     <div
-      className={`dawn-intro ${ready ? 'is-ready' : ''} ${leaving ? 'is-leaving' : ''}`}
+      className={`lux-intro ${ready ? 'is-ready' : ''} ${leaving ? 'is-leaving' : ''}`}
       role="presentation"
       aria-hidden={leaving}
     >
-      <div className="dawn-intro__panel dawn-intro__panel--left" aria-hidden="true" />
-      <div className="dawn-intro__panel dawn-intro__panel--right" aria-hidden="true" />
-      <div className="dawn-intro__grain" aria-hidden="true" />
-      <div className="dawn-intro__glow" aria-hidden="true" />
+      {/* Optional drop-in Higgsfield 3D intro video (/videos/intro-character.mp4) */}
+      <video
+        className="lux-intro__video"
+        src="/videos/intro-character.mp4"
+        autoPlay
+        muted
+        playsInline
+        onCanPlay={() => setVideoAvailable(true)}
+        onEnded={triggerExit}
+        onError={() => setVideoAvailable(false)}
+        style={{ display: videoAvailable ? 'block' : 'none' }}
+      />
 
-      <div className="dawn-intro__stage">
-        <svg
-          className="dawn-intro__arch"
-          viewBox="0 0 400 460"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <path
-            className="dawn-intro__arch-outer"
-            d="M 22 444 L 22 212 C 22 108 102 36 200 18 C 298 36 378 108 378 212 L 378 444 Z"
-            stroke="#D4AF37"
-            strokeWidth="1.2"
-            strokeOpacity="0.82"
-          />
-          <path
-            className="dawn-intro__arch-inner"
-            d="M 38 430 L 38 214 C 38 124 110 58 200 40 C 290 58 362 124 362 214 L 362 430 Z"
-            stroke="#F9C91C"
-            strokeWidth="0.7"
-            strokeOpacity="0.38"
-          />
-          <g className="dawn-intro__apex">
-            <rect x="195" y="13" width="10" height="10" fill="#F9C91C" transform="rotate(45 200 18)" />
-          </g>
-        </svg>
+      {!videoAvailable && (
+        <>
+          <div className="lux-intro__shutter lux-intro__shutter--top" aria-hidden="true" />
+          <div className="lux-intro__shutter lux-intro__shutter--bottom" aria-hidden="true" />
 
-        <span className="dawn-intro__mask">
-          <span className="dawn-intro__overline" style={{ display: 'block' }}>
-            Est. 2023 &nbsp;·&nbsp; Allagadda, NH-40
-          </span>
-        </span>
+          <div className="lux-intro__center">
+            <div className="lux-intro__crest">
+              <div className="lux-intro__photo-ring">
+                <img src="/images/hero-dosa.jpg" alt="" />
+              </div>
+              <svg className="lux-intro__arc" viewBox="0 0 220 220" aria-hidden="true">
+                <circle cx="110" cy="110" r="104" fill="none" stroke="rgba(212,175,55,0.28)" strokeWidth="1" />
+                <circle className="lux-intro__arc-draw" cx="110" cy="110" r="104" fill="none" stroke="#F9C91C" strokeWidth="2.2" />
+              </svg>
+            </div>
 
-        <span className="dawn-intro__mask">
-          <span className="dawn-intro__script" style={{ display: 'block' }}>
-            Raja’s
-          </span>
-        </span>
+            <div className="lux-intro__kicker">Est. 2023 &nbsp;·&nbsp; Allagadda &nbsp;·&nbsp; NH-40</div>
+            <div className="lux-intro__brand">
+              RAJA’S <span>DOSA HOUSE</span>
+            </div>
+            <div className="lux-intro__tagline">100% Pure Vegetarian South Indian Craft</div>
 
-        <span className="dawn-intro__mask">
-          <span className="dawn-intro__title" style={{ display: 'block' }}>
-            Dosa House
-          </span>
-        </span>
+            <div className="lux-intro__meter" aria-hidden="true">
+              <span />
+            </div>
+          </div>
+        </>
+      )}
 
-        <span className="dawn-intro__rule" aria-hidden="true" />
-
-        <span className="dawn-intro__mask">
-          <span className="dawn-intro__sub" style={{ display: 'block' }}>
-            100% Pure Vegetarian Tiffins
-          </span>
-        </span>
-      </div>
-
-      <div className="dawn-intro__progress" aria-hidden="true">
-        <span>Opening</span>
-        <div className="dawn-intro__track">
-          <div className="dawn-intro__bar" />
-        </div>
-        <span>06:30 AM</span>
-      </div>
-
-      <button type="button" className="dawn-intro__skip" onClick={handleSkip}>
+      <button type="button" className="lux-intro__skip" onClick={triggerExit}>
         Skip →
       </button>
     </div>
