@@ -66,13 +66,27 @@ export interface SiteSettings {
   external_rating_count: number;
 }
 
+export interface WalletTransaction {
+  id: string;
+  txn_type: 'cashback_credit' | 'wallet_redeem';
+  bill_amount: number;
+  cashback_pct: number;
+  amount: number;
+  balance_after: number;
+  note: string;
+  created_at: string;
+}
+
 export interface SmartCardMember {
   rdh_code: string;
   full_name: string;
   status: 'active' | 'paused';
   discount_pct: number;
+  wallet_balance: number;
+  total_cashback_earned: number;
   created_at: string;
   total_visits: number;
+  wallet_history?: WalletTransaction[];
 }
 
 export interface ToastItem {

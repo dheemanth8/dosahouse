@@ -130,6 +130,28 @@ export function DosaWorldCarousel({
     return () => window.removeEventListener('keydown', onKey);
   }, [activeIndex]);
 
+  // Mobile gyroscope 3D parallax so tilting your phone moves the dish world smoothly
+  useEffect(() => {
+    if (typeof window.DeviceOrientationEvent === 'undefined') return;
+    const onOrient = (e: DeviceOrientationEvent) => {
+      if (e.gamma === null || e.beta === null) return;
+      const nx = Math.max(-1, Math.min(1, e.gamma / 22));
+      const ny = Math.max(-1, Math.min(1, (e.beta - 38) / 22));
+      setPointer({ x: nx, y: ny });
+    };
+    window.addEventListener('deviceorientation', onOrient, { passive: true });
+    return () => window.removeEventListener('deviceorientation', onOrient);
+  }, []);
+
+  const finishDrag = () => {
+    if (dragStartX.current !== null) {
+      if (dragOffset < -42) step(1);
+      else if (dragOffset > 42) step(-1);
+    }
+    dragStartX.current = null;
+    setDragOffset(0);
+  };
+
   const onPointerDown = (e: React.PointerEvent<HTMLElement>) => {
     if ((e.target as HTMLElement).closest('a, button')) return;
     dragStartX.current = e.clientX;
@@ -144,13 +166,21 @@ export function DosaWorldCarousel({
     }
   };
 
-  const onPointerUp = () => {
+  const onTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest('a, button')) return;
+    const t = e.touches[0];
+    if (t) dragStartX.current = t.clientX;
+  };
+
+  const onTouchMove = (e: React.TouchEvent<HTMLElement>) => {
+    const t = e.touches[0];
+    if (!t) return;
+    const nx = (t.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (t.clientY / window.innerHeight - 0.5) * 2;
+    setPointer({ x: nx, y: ny });
     if (dragStartX.current !== null) {
-      if (dragOffset < -60) step(1);
-      else if (dragOffset > 60) step(-1);
+      setDragOffset(Math.max(-180, Math.min(180, t.clientX - dragStartX.current)));
     }
-    dragStartX.current = null;
-    setDragOffset(0);
   };
 
   return (
@@ -160,8 +190,12 @@ export function DosaWorldCarousel({
       aria-label="Raja's Dosa House Signature Dish Worlds"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerLeave={onPointerUp}
+      onPointerUp={finishDrag}
+      onPointerCancel={finishDrag}
+      onPointerLeave={finishDrag}
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={finishDrag}
     >
       {/* Ambient spotlight glow behind center plate */}
       <div className="world-hero__spotlight" aria-hidden="true" />
@@ -236,7 +270,6 @@ export function DosaWorldCarousel({
               <img src={world.image} alt={world.bigWord} draggable={false} />
             </div>
           </div>
-          <div className="world-plate__price tabular">{world.price}</div>
         </div>
 
         {/* RIGHT SIDE PLATE */}
@@ -269,7 +302,7 @@ export function DosaWorldCarousel({
             Explore Dish
           </Link>
           <Link to="/smart-card" className="btn btn--outline-light btn--sm">
-            Smart Card · 5–10%
+            Wallet · 5–10%
           </Link>
         </div>
       </div>

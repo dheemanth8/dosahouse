@@ -67,6 +67,20 @@ export function Footer({ onReplayIntro }: { onReplayIntro: () => void }) {
           </div>
         </div>
 
+        <div
+          style={{
+            marginTop: '2rem',
+            paddingTop: '1rem',
+            borderTop: '1px solid rgba(253,248,238,0.1)',
+            fontSize: '0.72rem',
+            color: 'rgba(253,248,238,0.52)',
+            textAlign: 'center',
+            letterSpacing: '0.03em',
+          }}
+        >
+          *Note: Dish and scene images shown on this website are AI-generated for representation purposes only.
+        </div>
+
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} Raja’s Dosa House · Est. {SITE_SETTINGS.established_year}

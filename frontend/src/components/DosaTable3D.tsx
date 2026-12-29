@@ -64,6 +64,18 @@ export function DosaTable3D({
           })}
         </div>
       </div>
+      <p
+        style={{
+          textAlign: 'center',
+          fontSize: '0.72rem',
+          color: 'rgba(253,248,238,0.54)',
+          marginTop: '1.25rem',
+          paddingInline: '1rem',
+          letterSpacing: '0.04em',
+        }}
+      >
+        *Images shown are AI-generated for representation purposes only.
+      </p>
     </section>
   );
 }

@@ -15,6 +15,7 @@
   overflow: hidden;
   transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   user-select: none;
+  touch-action: pan-y;
   cursor: grab;
   z-index: 6;
 }
@@ -142,6 +143,28 @@
     0 44px 86px -14px rgba(0, 0, 0, 0.72),
     0 0 0 2px rgba(212, 175, 55, 0.42),
     inset 0 2px 6px rgba(255, 255, 255, 0.16);
+  animation: plateFloat3D 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes plateFloat3D {
+  0%, 100% { transform: perspective(900px) translateY(0px) rotateX(2deg) rotateY(-4deg); }
+  50% { transform: perspective(900px) translateY(-10px) rotateX(-3deg) rotateY(5deg); }
+}
+
+.world-hero__accent--tl {
+  animation: accentBobA 4.8s ease-in-out infinite alternate;
+}
+.world-hero__accent--br {
+  animation: accentBobB 5.6s ease-in-out infinite alternate;
+}
+@keyframes accentBobA {
+  from { margin-top: 0px; }
+  to { margin-top: 14px; }
+}
+@keyframes accentBobB {
+  from { margin-bottom: 0px; }
+  to { margin-bottom: 14px; }
 }
 
 .world-plate__disc {

@@ -88,7 +88,7 @@ function RightPageContent({ spread, pageNum, hasNext }: { spread: BookSpread; pa
     <>
       <div className="book-page__head">
         <span className="book-chapter-num">Allagadda · NH-40</span>
-        <span className="book-house-mark">Smart Card · 5–10%</span>
+        <span className="book-house-mark">Wallet · 5–10% Cashback</span>
       </div>
       <div className="book-entries book-entries--right">
         {spread.rightItems.length > 0 ? (
@@ -104,7 +104,7 @@ function RightPageContent({ spread, pageNum, hasNext }: { spread: BookSpread; pa
         )}
       </div>
       <div className="book-footer-tip">
-        ₹{PARCEL_CHARGE}/- extra per parcel · Below ₹1,000: 5% OFF · Above ₹1,000: 10% OFF
+        ₹{PARCEL_CHARGE}/- extra per parcel · Below ₹1,000: 5% Wallet · ₹1,000+: 10% Wallet
       </div>
       <div className="book-page__foot tabular">
         <span>P.{pageNum}</span>

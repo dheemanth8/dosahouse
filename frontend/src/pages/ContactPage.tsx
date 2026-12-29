@@ -105,7 +105,7 @@ export function ContactPage({ onToast }: { onToast: (msg: string, kind: 'success
                 <div style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>
                   Scan For Instant Smart Card
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>5%–10% OFF · {qrUrl}</div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>5%–10% Wallet Cashback · {qrUrl}</div>
               </div>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { SITE_SETTINGS, SMART_CARD_DISCOUNT_TIERS } from '../data/siteData';
-import { formatDateShort } from '../lib/format';
+import { SITE_SETTINGS, SMART_CARD_WALLET_TIERS } from '../data/siteData';
+import { formatDateShort, inr } from '../lib/format';
 import type { SmartCardMember } from '../types';
 import { BrandLogo, OrganicFlower, VegMark } from './Brand';
 
@@ -17,7 +17,10 @@ export function SmartCardVisual({
 
   const code = member ? member.rdh_code : 'RDH-XXXX';
   const name = member ? member.full_name : 'Your Name Here';
-  const since = member ? `Since ${formatDateShort(member.created_at)}` : '5%–10% Off Every Visit';
+  const balance = member ? inr(Number(member.wallet_balance || 0), 2) : '₹0.00';
+  const since = member
+    ? `Since ${formatDateShort(member.created_at)}`
+    : '5%–10% Wallet Cashback';
 
   const toggleFlip = () => setFlipped((prev) => !prev);
 
@@ -31,8 +34,8 @@ export function SmartCardVisual({
         aria-pressed={flipped}
         aria-label={
           flipped
-            ? "Raja's Dosa House Smart Card back showing discount tiers. Click or press Enter to flip to front."
-            : "Raja's Dosa House Digital Smart Card front. Click or press Enter to flip for discount rules."
+            ? "Raja's Dosa House Smart Card Wallet back showing cashback tiers. Click or press Enter to flip to front."
+            : "Raja's Dosa House Digital Wallet Smart Card front. Click or press Enter to flip for cashback rules."
         }
         onClick={toggleFlip}
         onKeyDown={(e) => {
@@ -60,17 +63,25 @@ export function SmartCardVisual({
                     color: 'rgba(253,248,238,0.62)',
                   }}
                 >
-                  Digital Smart Card
+                  Digital Wallet Card
                 </div>
               </div>
-              <div className="pc-badge-10">5%–10% OFF</div>
+              <div className="pc-badge-10">5%–10% WALLET</div>
             </div>
 
             <div className="pc-middle">
-              <div className="pc-label">Membership ID</div>
-              <div className="pc-code tabular">{code}</div>
+              <div className="pc-wallet-row">
+                <div>
+                  <div className="pc-label">Membership ID</div>
+                  <div className="pc-code tabular">{code}</div>
+                </div>
+                <div className="pc-wallet-chip">
+                  <span>Wallet Balance</span>
+                  <strong className="tabular">{balance}</strong>
+                </div>
+              </div>
               <div className="pc-discount-note">
-                Below ₹1,000: <strong>5% OFF</strong> · Above ₹1,000: <strong>10% OFF</strong>
+                Full bill paid · Below ₹1,000: <strong>5% Wallet</strong> · ₹1,000+: <strong>10% Wallet</strong>
               </div>
             </div>
 
@@ -103,7 +114,7 @@ export function SmartCardVisual({
 
             <div className="card-3d-back-body">
               <div className="card-3d-tier-grid">
-                {SMART_CARD_DISCOUNT_TIERS.map((tier) => (
+                {SMART_CARD_WALLET_TIERS.map((tier) => (
                   <div className="card-3d-tier-box" key={tier.label}>
                     <span>{tier.label}</span>
                     <strong>{tier.discount}</strong>
@@ -113,12 +124,12 @@ export function SmartCardVisual({
 
               <div className="card-3d-sig-strip">
                 <span>{name}</span>
-                <span className="tabular">{code}</span>
+                <span className="tabular">Balance {balance}</span>
               </div>
 
               <div className="card-3d-back-foot">
+                <span>Pay full bill · Cashback credited to Wallet</span>
                 <span>{SITE_SETTINGS.hours_morning}</span>
-                <span>NH-40 · Allagadda</span>
               </div>
             </div>
           </div>
@@ -131,7 +142,7 @@ export function SmartCardVisual({
         onClick={toggleFlip}
       >
         <span aria-hidden="true">↻</span>
-        {flipped ? 'Show Front' : 'Flip Card 3D'}
+        {flipped ? 'Show Front' : 'Flip Wallet Card'}
       </button>
     </div>
   );

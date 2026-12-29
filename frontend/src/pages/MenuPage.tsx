@@ -218,8 +218,8 @@ export function MenuPage({
                 Parcel Packaging Notice
               </strong>
               <div style={{ fontSize: '0.86rem', color: 'rgba(253,248,238,0.78)', marginTop: '0.2rem' }}>
-                ₹{PARCEL_CHARGE}/- extra for each parcel · Show your Digital Smart Card at billing
-                for 5% OFF (below ₹1,000) or 10% OFF (above ₹1,000).
+                ₹{PARCEL_CHARGE}/- extra for each parcel · Pay full bill &amp; show your Digital
+                Smart Wallet for 5% cashback (below ₹1,000) or 10% cashback (₹1,000 &amp; above).
               </div>
             </div>
             <Link to="/smart-card" className="btn btn--turmeric btn--sm">

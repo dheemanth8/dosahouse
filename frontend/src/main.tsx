@@ -8,6 +8,7 @@ import './styles/3d.css';
 import './styles/story-hero.css';
 import './styles/tawa-book.css';
 import './styles/dosa-world.css';
+import './styles/wallet.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(

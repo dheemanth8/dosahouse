@@ -1,0 +1,317 @@
+/* ============================================================================
+   CUSTOMER CASHBACK WALLET (RELIANCE-STYLE) — CARD CHIP, KPIs, PASSBOOK & SIM
+   ============================================================================ */
+
+.pc-wallet-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pc-wallet-chip {
+  background: rgba(253, 248, 238, 0.08);
+  border: 1px solid rgba(249, 201, 28, 0.48);
+  border-radius: 6px;
+  padding: 0.36rem 0.7rem;
+  text-align: right;
+  min-width: 108px;
+}
+
+.pc-wallet-chip span {
+  display: block;
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(253, 248, 238, 0.72);
+}
+
+.pc-wallet-chip strong {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--turmeric);
+  margin-top: 0.08rem;
+}
+
+/* 3-Step How Wallet Works Strip */
+.wallet-how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+}
+
+.wallet-how-step {
+  background: #ffffff;
+  border: 1px solid rgba(42, 13, 13, 0.1);
+  border-top: 3px solid #d4af37;
+  border-radius: 6px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: 0 20px 44px -26px rgba(42, 13, 13, 0.22);
+}
+
+.wallet-how-step span {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 1.3rem;
+  color: #b51812;
+}
+
+.wallet-how-step h3 {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #2a0d0d;
+  margin: 0.35rem 0 0.4rem;
+}
+
+.wallet-how-step p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #4a2a2a;
+  margin: 0;
+}
+
+/* Dashboard KPI Grid */
+.wallet-dashboard {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.wallet-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.wallet-kpi {
+  background: #ffffff;
+  border: 1px solid rgba(42, 13, 13, 0.12);
+  border-top: 3px solid #d4af37;
+  border-radius: 8px;
+  padding: 1.6rem 1.4rem;
+  text-align: center;
+  box-shadow: 0 24px 48px -28px rgba(42, 13, 13, 0.26);
+}
+
+.wallet-kpi--primary {
+  background: linear-gradient(155deg, #2a0d0d 0%, #441616 100%);
+  color: #fdf8ee;
+  border-color: #d4af37;
+  border-top-width: 4px;
+}
+
+.wallet-kpi__label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6b4444;
+}
+
+.wallet-kpi--primary .wallet-kpi__label {
+  color: rgba(253, 248, 238, 0.78);
+}
+
+.wallet-kpi__val {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  line-height: 1.05;
+  color: #2a0d0d;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.wallet-kpi--primary .wallet-kpi__val {
+  color: #f9c91c;
+}
+
+.wallet-kpi__sub {
+  font-size: 0.78rem;
+  color: #6b4444;
+}
+
+.wallet-kpi--primary .wallet-kpi__sub {
+  color: rgba(253, 248, 238, 0.72);
+}
+
+/* Local Preview Billing Simulator */
+.wallet-sim-panel {
+  background: #ffffff;
+  border: 1px dashed rgba(181, 24, 18, 0.38);
+  border-radius: 8px;
+  padding: 1.5rem 1.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.wallet-sim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.wallet-sim-head h3 {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 1.45rem;
+  text-transform: uppercase;
+  color: #2a0d0d;
+  margin: 0.2rem 0 0;
+}
+
+.wallet-sim-badge {
+  background: #fdf8ee;
+  border: 1px solid #d4af37;
+  color: #2a0d0d;
+  border-radius: 999px;
+  padding: 0.38rem 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.wallet-sim-forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.wallet-sim-form label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2a0d0d;
+  margin-bottom: 0.4rem;
+}
+
+.wallet-sim-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.wallet-sim-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid rgba(42, 13, 13, 0.25);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background: #fdf8ee;
+  color: #2a0d0d;
+}
+
+/* Passbook Ledger */
+.wallet-passbook {
+  background: #ffffff;
+  border: 1px solid rgba(42, 13, 13, 0.12);
+  border-radius: 8px;
+  padding: 1.5rem 1.6rem;
+  box-shadow: 0 24px 48px -28px rgba(42, 13, 13, 0.24);
+}
+
+.wallet-passbook__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(42, 13, 13, 0.1);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.wallet-passbook__head h3 {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 1.55rem;
+  text-transform: uppercase;
+  color: #2a0d0d;
+  margin: 0;
+}
+
+.wallet-passbook__empty {
+  font-size: 0.9rem;
+  color: #5c3a3a;
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+  margin: 0;
+}
+
+.wallet-ledger {
+  display: flex;
+  flex-direction: column;
+}
+
+.wallet-ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(42, 13, 13, 0.08);
+}
+
+.wallet-ledger-row:last-child {
+  border-bottom: none;
+}
+
+.wallet-ledger-title {
+  font-weight: 700;
+  color: #2a0d0d;
+  font-size: 0.94rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wallet-pct-pill {
+  background: #f9c91c;
+  color: #2a0d0d;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+}
+
+.wallet-ledger-meta {
+  font-size: 0.76rem;
+  color: #6b4444;
+  margin-top: 0.18rem;
+}
+
+.wallet-ledger-amt {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.wallet-ledger-amt strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.wallet-ledger-amt strong.is-credit { color: #15803d; }
+.wallet-ledger-amt strong.is-redeem { color: #b51812; }
+
+.wallet-ledger-amt span {
+  font-size: 0.72rem;
+  color: #6b4444;
+}
+
+@media (max-width: 820px) {
+  .wallet-how-grid,
+  .wallet-kpi-grid,
+  .wallet-sim-forms {
+    grid-template-columns: 1fr;
+  }
+  .pc-wallet-chip {
+    min-width: 86px;
+    padding: 0.28rem 0.52rem;
+  }
+  .pc-wallet-chip strong {
+    font-size: 0.82rem;
+  }
+}

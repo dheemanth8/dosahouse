@@ -7,8 +7,8 @@
  *   3) LOCAL PREVIEW — zero-config localStorage fallback when no backend env vars are provided.
  */
 
-import { DEFAULT_DISCOUNT_PCT } from '../data/siteData';
-import type { SmartCardMember } from '../types';
+import { DEFAULT_DISCOUNT_PCT, computeWalletCashback } from '../data/siteData';
+import type { SmartCardMember, WalletTransaction } from '../types';
 import { isValidIndianMobile, normalizeMobile } from './format';
 import { isSupabaseConfigured, supabase } from './supabase';
 
@@ -69,8 +69,11 @@ function toSummary(record: StoredMemberRecord): SmartCardMember {
     full_name: record.full_name,
     status: record.status,
     discount_pct: record.discount_pct,
+    wallet_balance: Number(record.wallet_balance || 0),
+    total_cashback_earned: Number(record.total_cashback_earned || 0),
     created_at: record.created_at,
     total_visits: record.total_visits,
+    wallet_history: Array.isArray(record.wallet_history) ? record.wallet_history : [],
   };
 }
 
@@ -92,8 +95,11 @@ export function saveActiveCardLocally(member: SmartCardMember): void {
         full_name: member.full_name,
         status: member.status,
         discount_pct: member.discount_pct,
+        wallet_balance: Number(member.wallet_balance || 0),
+        total_cashback_earned: Number(member.total_cashback_earned || 0),
         created_at: member.created_at,
         total_visits: member.total_visits,
+        wallet_history: Array.isArray(member.wallet_history) ? member.wallet_history : [],
       }),
     );
   } catch {
@@ -275,11 +281,112 @@ export async function registerMember(input: {
     source,
     status: 'active',
     discount_pct: DEFAULT_DISCOUNT_PCT,
+    wallet_balance: 0,
+    total_cashback_earned: 0,
     created_at: new Date().toISOString(),
-    total_visits: 1,
+    total_visits: 0,
+    wallet_history: [],
   };
   writeLocalMembers([...members, created]);
   return toSummary(created);
+}
+
+/**
+ * LOCAL PREVIEW ONLY: Records a FULL bill payment (no bill reduction!)
+ * and credits 5% (below ₹1,000) or 10% (₹1,000+) cashback straight into the member's Wallet.
+ * In live Supabase mode, run the locked-down `credit_wallet_cashback()` RPC from your server/counter.
+ */
+export function creditLocalWalletCashback(
+  rdhCode: string,
+  billAmount: number,
+  note = 'Dining bill cashback',
+): SmartCardMember {
+  const cleanBill = Math.round(Number(billAmount || 0) * 100) / 100;
+  if (!Number.isFinite(cleanBill) || cleanBill <= 0) {
+    throw new StoreError('Please enter a valid bill amount greater than ₹0.', 'invalid_amount');
+  }
+  const members = readLocalMembers();
+  const idx = members.findIndex((m) => m.rdh_code === rdhCode);
+  if (idx < 0) {
+    throw new StoreError('Smart Card member not found in local preview storage.', 'not_found');
+  }
+
+  const { pct, credit } = computeWalletCashback(cleanBill);
+  const current = members[idx];
+  const nextBalance = Math.round((Number(current.wallet_balance || 0) + credit) * 100) / 100;
+  const nextEarned = Math.round((Number(current.total_cashback_earned || 0) + credit) * 100) / 100;
+
+  const entry: WalletTransaction = {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    txn_type: 'cashback_credit',
+    bill_amount: cleanBill,
+    cashback_pct: pct,
+    amount: credit,
+    balance_after: nextBalance,
+    note,
+    created_at: new Date().toISOString(),
+  };
+
+  const updated: StoredMemberRecord = {
+    ...current,
+    wallet_balance: nextBalance,
+    total_cashback_earned: nextEarned,
+    total_visits: Number(current.total_visits || 0) + 1,
+    wallet_history: [entry, ...(current.wallet_history || [])].slice(0, 12),
+  };
+
+  members[idx] = updated;
+  writeLocalMembers(members);
+  const summary = toSummary(updated);
+  saveActiveCardLocally(summary);
+  return summary;
+}
+
+/** LOCAL PREVIEW ONLY: Redeems an amount from the member's Wallet balance. */
+export function redeemLocalWallet(
+  rdhCode: string,
+  amount: number,
+  note = 'Redeemed at counter',
+): SmartCardMember {
+  const cleanAmt = Math.round(Number(amount || 0) * 100) / 100;
+  if (!Number.isFinite(cleanAmt) || cleanAmt <= 0) {
+    throw new StoreError('Please enter a valid redeem amount greater than ₹0.', 'invalid_amount');
+  }
+  const members = readLocalMembers();
+  const idx = members.findIndex((m) => m.rdh_code === rdhCode);
+  if (idx < 0) {
+    throw new StoreError('Smart Card member not found in local preview storage.', 'not_found');
+  }
+
+  const current = members[idx];
+  const curBalance = Number(current.wallet_balance || 0);
+  if (cleanAmt > curBalance) {
+    throw new StoreError('Insufficient wallet balance.', 'insufficient_balance');
+  }
+
+  const nextBalance = Math.round((curBalance - cleanAmt) * 100) / 100;
+  const entry: WalletTransaction = {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    txn_type: 'wallet_redeem',
+    bill_amount: 0,
+    cashback_pct: 0,
+    amount: cleanAmt,
+    balance_after: nextBalance,
+    note,
+    created_at: new Date().toISOString(),
+  };
+
+  const updated: StoredMemberRecord = {
+    ...current,
+    wallet_balance: nextBalance,
+    wallet_history: [entry, ...(current.wallet_history || [])].slice(0, 12),
+  };
+
+  members[idx] = updated;
+  writeLocalMembers(members);
+  const summary = toSummary(updated);
+  saveActiveCardLocally(summary);
+  return summary;
 }
 
 export async function submitContactMessage(input: {

@@ -48,7 +48,7 @@ export function AboutPage() {
               </div>
               <div className="pull-stat">
                 <strong>5–10%</strong>
-                <span>Member Savings</span>
+                <span>Wallet Cashback</span>
               </div>
             </div>
             <div style={{ marginTop: '2.25rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>

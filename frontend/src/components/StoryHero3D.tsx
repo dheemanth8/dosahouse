@@ -404,7 +404,7 @@ export function StoryHero3D() {
             Explore Menu
           </Link>
           <Link to="/smart-card" className="btn btn--turmeric btn--sm">
-            Smart Card · 5–10%
+            Wallet · 5–10%
           </Link>
         </div>
       </div>

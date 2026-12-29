@@ -126,8 +126,15 @@ export function HomePage({
         });
       } else if (chRail) {
         chRail.style.transform = '';
+        // Gentle scroll-driven 3D tilt on mobile chapter cards
+        const vh = Math.max(window.innerHeight, 600);
+        const vpCenter = vh * 0.5;
         chRail.querySelectorAll<HTMLElement>('.chapter-card').forEach((card) => {
-          card.style.transform = '';
+          const r = card.getBoundingClientRect();
+          const norm = Math.max(-1, Math.min(1, (r.top + r.height * 0.5 - vpCenter) / (vh * 0.65)));
+          const rx = norm * 8;
+          const sc = 0.96 + (1 - Math.abs(norm)) * 0.04;
+          card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
         });
       }
 
@@ -222,7 +229,7 @@ export function HomePage({
                 </div>
                 <div className="pull-stat">
                   <strong>5–10%</strong>
-                  <span>Smart Card Privilege</span>
+                  <span>Wallet Cashback</span>
                 </div>
                 <div className="pull-stat">
                   <strong>{rating.value}★</strong>
@@ -320,7 +327,6 @@ export function HomePage({
                 </div>
                 <h3 className="rdh-trio-name">{displayDish.name}</h3>
                 <div className="rdh-trio-meta">
-                  <strong className="tabular">{displayDish.price}</strong>
                   <span>{displayDish.timing}</span>
                 </div>
                 <p className="lead-copy" style={{ maxWidth: '44ch' }}>
@@ -485,15 +491,15 @@ export function HomePage({
           <div data-reveal="">
             <div className="eyebrow eyebrow--turmeric">05 · Digital Smart Card</div>
             <h2 className="display-lg" style={{ color: 'var(--ivory)', margin: '0.75rem 0 1.2rem' }}>
-              One card.
+              One wallet.
               <br />
-              <em>Up to 10% off every bill.</em>
+              <em>Up to 10% back every bill.</em>
             </h2>
-            <p className="lead-copy" style={{ color: 'rgba(253,248,238,0.78)', maxWidth: '44ch' }}>
-              Register in 15 seconds for your personal RDH-XXXX digital Smart Card, or enter your
-              10-digit mobile number anytime to view your card and total visits. Below ₹1,000 gets{' '}
-              <strong style={{ color: 'var(--turmeric)' }}>5% OFF</strong>; above ₹1,000 gets{' '}
-              <strong style={{ color: 'var(--turmeric)' }}>10% OFF</strong>.
+            <p className="lead-copy" style={{ color: 'rgba(253,248,238,0.8)', maxWidth: '46ch' }}>
+              Pay your full bill with zero instant deduction — we credit{' '}
+              <strong style={{ color: 'var(--turmeric)' }}>5% cashback</strong> (below ₹1,000) or{' '}
+              <strong style={{ color: 'var(--turmeric)' }}>10% cashback</strong> (₹1,000 &amp; above)
+              straight into your Raja’s Smart Wallet to redeem on future visits.
             </p>
             <div
               style={{

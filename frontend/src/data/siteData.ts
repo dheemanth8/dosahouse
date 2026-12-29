@@ -2,11 +2,21 @@ import type { MenuCategory, MenuChapter, MenuItem, SignatureDish, SiteSettings }
 
 export const PARCEL_CHARGE = 5;
 export const DEFAULT_DISCOUNT_PCT = 10;
-export const SMART_CARD_DISCOUNT_TIERS = [
-  { label: 'Below ₹1,000', discount: '5% OFF' },
-  { label: 'Above ₹1,000', discount: '10% OFF' },
+export const WALLET_THRESHOLD_INR = 1000;
+export const SMART_CARD_WALLET_TIERS = [
+  { label: 'Below ₹1,000', discount: '5% Cashback' },
+  { label: '₹1,000 & Above', discount: '10% Cashback' },
 ] as const;
-export const SMART_CARD_DISCOUNT_NOTE = 'Below ₹1,000: 5% OFF · Above ₹1,000: 10% OFF';
+export const SMART_CARD_DISCOUNT_TIERS = SMART_CARD_WALLET_TIERS;
+export const SMART_CARD_DISCOUNT_NOTE =
+  'Full bill paid · Below ₹1,000: 5% added to Wallet · ₹1,000+: 10% added to Wallet';
+
+export function computeWalletCashback(billAmount: number): { pct: number; credit: number } {
+  const clean = Math.max(0, Number(billAmount || 0));
+  const pct = clean >= WALLET_THRESHOLD_INR ? 10 : 5;
+  const credit = Math.round(clean * (pct / 100) * 100) / 100;
+  return { pct, credit };
+}
 
 export const SITE_SETTINGS: SiteSettings = {
   brand_name: "Raja's Dosa House",
