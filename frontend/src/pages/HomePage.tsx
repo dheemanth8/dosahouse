@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { Ambient3DField } from '../components/Ambient3DField';
 import { ArrowLink, GableCrest, OrganicFlower } from '../components/Brand';
 import { CinematicAtmosphere } from '../components/CinematicAtmosphere';
+import { DosaTable3D } from '../components/DosaTable3D';
+import { DosaWorldCarousel } from '../components/DosaWorldCarousel';
 import { SmartCardVisual } from '../components/SmartCardVisual';
-import { StoryHero3D } from '../components/StoryHero3D';
 import { MENU_CHAPTERS, SIGNATURE_TRIO, SITE_SETTINGS, getRatingMeta } from '../data/siteData';
 import { prefersReducedMotion } from '../hooks/useMotion';
 
@@ -23,6 +24,7 @@ export function HomePage({
   const trioFillRef = useRef<HTMLDivElement>(null);
 
   const [trioIdx, setTrioIdx] = useState(0);
+  const [worldIdx, setWorldIdx] = useState(0);
   const [swapping, setSwapping] = useState(false);
   const [displayDishIdx, setDisplayDishIdx] = useState(0);
   const currentIdxRef = useRef(0);
@@ -185,8 +187,15 @@ export function HomePage({
 
   return (
     <div className="page-view" ref={rootRef}>
-      {/* ==================== 1. VIRAL 3D FLOATING STORY HERO ==================== */}
-      <StoryHero3D />
+      {/* ==================== 1. 3D ROTATING PLATTER "SIGNATURE WORLD" HERO ==================== */}
+      <DosaWorldCarousel
+        activeIndex={worldIdx}
+        onChangeIndex={setWorldIdx}
+        onSelectCategory={onSelectCategory}
+      />
+
+      {/* ==================== 2. 3D PERSPECTIVE ROYAL TIFFIN TABLE ==================== */}
+      <DosaTable3D activeIndex={worldIdx} onPickDish={setWorldIdx} />
 
       {/* ==================== 2. HOUSE MANIFESTO ==================== */}
       <section className="rdh-manifesto">

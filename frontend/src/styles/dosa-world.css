@@ -1,0 +1,579 @@
+/* ============================================================================
+   3D ROTATING PLATTER "SIGNATURE WORLD" HERO + 3D DINING TABLE SHOWCASE
+   Inspired directly by the uploaded Sushi Verse reference video, adapted
+   authentically to Raja's Dosa House's South Indian dishes & heritage palette.
+   ============================================================================ */
+
+.world-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-h) + 1rem) clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
+  color: #fdf8ee;
+  overflow: hidden;
+  transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  cursor: grab;
+  z-index: 6;
+}
+
+.world-hero:active {
+  cursor: grabbing;
+}
+
+.world-hero__spotlight {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(86vw, 900px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 150, 0.16) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Giant Anton word sitting cleanly behind the 3-plate 3D turntable */
+.world-hero__bigword {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--header-h) + clamp(1rem, 4vh, 3rem));
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(4.8rem, 18.5vw, 17rem);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(253, 248, 238, 0.92);
+  text-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 2;
+  animation: bigWordEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bigWordEnter {
+  from { opacity: 0; letter-spacing: 0.08em; }
+  to { opacity: 1; letter-spacing: 0.01em; }
+}
+
+/* Sleek elliptical turntable ring framing the 3 plates */
+.world-hero__turntable {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(92vw, 1120px);
+  height: min(44vh, 320px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.world-hero__ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(249, 201, 28, 0.34);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.14) 55%, transparent 78%);
+  box-shadow:
+    inset 0 0 0 10px rgba(15, 6, 6, 0.35),
+    0 38px 72px rgba(0, 0, 0, 0.45);
+}
+
+/* Blurred floating 3D spice accents */
+.world-hero__accents {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.world-hero__accent {
+  position: absolute;
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.45));
+  transition: transform 0.25s ease-out;
+}
+
+.world-hero__accent--tl { left: 8%; top: 20%; width: clamp(64px, 8vw, 120px); }
+.world-hero__accent--br { right: 9%; bottom: 18%; width: clamp(62px, 7.8vw, 112px); }
+.world-hero__accent--tr { right: 16%; top: 22%; width: clamp(46px, 5vw, 76px); }
+
+/* 3-Plate 3D Rotating Carousel */
+.world-hero__plates {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transition: transform 0.18s ease-out;
+}
+
+.world-plate {
+  position: absolute;
+  top: 56%;
+  background: none;
+  border: none;
+  padding: 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.world-plate--center {
+  left: 50%;
+  width: clamp(230px, 31vw, 430px);
+  z-index: 6;
+  cursor: default;
+  animation: centerPlatePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes centerPlatePop {
+  from { opacity: 0.25; transform: translate(-50%, -44%) scale(0.84); }
+  to { opacity: 1; }
+}
+
+.world-plate__rim {
+  position: relative;
+  padding: 12px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2b2422 0%, #0d0908 60%, #3a2f2a 100%);
+  box-shadow:
+    0 44px 86px -14px rgba(0, 0, 0, 0.72),
+    0 0 0 2px rgba(212, 175, 55, 0.42),
+    inset 0 2px 6px rgba(255, 255, 255, 0.16);
+}
+
+.world-plate__disc {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #1a0c0a;
+}
+
+.world-plate__disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.world-plate__price {
+  position: absolute;
+  right: 8%;
+  bottom: 6%;
+  background: #f9c91c;
+  color: #2a0d0d;
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  letter-spacing: 0.04em;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Side plates sitting along the curved turntable */
+.world-plate--side {
+  width: clamp(128px, 16vw, 224px);
+  z-index: 4;
+  opacity: 0.92;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.world-plate--left {
+  left: 16%;
+  transform: translate(-50%, -56%) scale(0.95);
+}
+.world-plate--right {
+  left: 84%;
+  transform: translate(-50%, -56%) scale(0.95);
+}
+
+.world-plate--side .world-plate__disc {
+  border: 6px solid #1b1513;
+  box-shadow:
+    0 28px 54px rgba(0, 0, 0, 0.6),
+    0 0 0 1.5px rgba(212, 175, 55, 0.34);
+}
+
+.world-plate--side:hover {
+  opacity: 1;
+  transform: translate(-50%, -62%) scale(1.04);
+}
+
+.world-plate__tag {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(253, 248, 238, 0.85);
+}
+
+/* Left Editorial Copy */
+.world-hero__copy {
+  position: relative;
+  z-index: 8;
+  max-width: 340px;
+  margin-top: auto;
+  margin-bottom: clamp(1.5rem, 6vh, 3.8rem);
+  animation: copySlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes copySlideIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.world-hero__eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f9c91c;
+  margin-bottom: 0.45rem;
+}
+
+.world-hero__headline {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #fdf8ee;
+  margin: 0;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.world-hero__desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(253, 248, 238, 0.86);
+  margin: 0.65rem 0 1.15rem;
+}
+
+.world-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.world-hero__btn-primary {
+  background: #fdf8ee;
+  color: #2a0d0d;
+  border: 1px solid #fdf8ee;
+  padding: 0.62rem 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+
+.world-hero__btn-primary:hover {
+  background: #f9c91c;
+  border-color: #f9c91c;
+  color: #2a0d0d;
+}
+
+/* Right Ingredient Callouts */
+.world-hero__ingredients {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: clamp(5rem, 12vh, 8.2rem);
+  z-index: 8;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.world-hero__ingredients li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(253, 248, 238, 0.9);
+  background: rgba(15, 5, 5, 0.34);
+  backdrop-filter: blur(6px);
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 248, 238, 0.18);
+}
+
+.world-hero__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f9c91c;
+}
+
+/* Bottom Footer Controls */
+.world-hero__footer {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.world-hero__drag-hint,
+.world-hero__scroll-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(253, 248, 238, 0.78);
+}
+
+.world-hero__drag-pill {
+  width: 28px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(253, 248, 238, 0.65);
+  position: relative;
+}
+
+.world-hero__drag-pill::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f9c91c;
+  transform: translateY(-50%);
+  animation: dragSlide 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes dragSlide {
+  from { left: 3px; }
+  to { left: 16px; }
+}
+
+.world-hero__pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.world-hero__arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 248, 238, 0.36);
+  background: rgba(15, 5, 5, 0.28);
+  color: #fdf8ee;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.world-hero__arrow:hover {
+  background: #f9c91c;
+  border-color: #f9c91c;
+  color: #2a0d0d;
+}
+
+.world-hero__counter {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fdf8ee;
+}
+
+.world-hero__dots {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.world-hero__pager-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 248, 238, 0.65);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.world-hero__pager-dot.is-active {
+  width: 22px;
+  border-radius: 999px;
+  background: #f9c91c;
+  border-color: #f9c91c;
+}
+
+/* ==================== 3D PERSPECTIVE DINING TABLE ==================== */
+.dining-table-band {
+  position: relative;
+  padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(4rem, 7vw, 6.5rem);
+  background: radial-gradient(circle at 50% 60%, #2a1410 0%, #120806 68%, #0a0403 100%);
+  color: #fdf8ee;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.dining-table-head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 2.5rem;
+}
+
+.dining-table-sub {
+  color: rgba(253, 248, 238, 0.78);
+  font-size: 0.94rem;
+  margin: 0.75rem 0 0;
+}
+
+.dining-table-scene {
+  perspective: 1100px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.dining-table-surface {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8.4;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 45%, #5c321e 0%, #3a1d11 56%, #1f0e08 100%);
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 3px rgba(212, 175, 55, 0.25);
+  overflow: hidden;
+}
+
+.dining-table-slats {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.14) 0px,
+    rgba(0, 0, 0, 0.14) 2px,
+    transparent 2px,
+    transparent 24px
+  );
+  pointer-events: none;
+}
+
+.table-plate-btn {
+  position: absolute;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+.table-plate-btn__disc {
+  width: clamp(92px, 14vw, 175px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #1c1512;
+  box-shadow:
+    0 24px 40px rgba(0, 0, 0, 0.65),
+    0 0 0 2px rgba(212, 175, 55, 0.28);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.table-plate-btn.is-active .table-plate-btn__disc,
+.table-plate-btn:hover .table-plate-btn__disc {
+  border-color: #f9c91c;
+  box-shadow:
+    0 32px 58px rgba(0, 0, 0, 0.78),
+    0 0 0 3px rgba(249, 201, 28, 0.65);
+}
+
+.table-plate-btn__disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.table-plate-btn__name {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fdf8ee;
+  background: rgba(12, 5, 4, 0.72);
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+  .world-hero {
+    min-height: 92svh;
+    padding-top: calc(var(--header-h) + 0.75rem);
+  }
+  .world-hero__bigword {
+    font-size: clamp(3.6rem, 18vw, 6.2rem);
+    top: calc(var(--header-h) + 1rem);
+  }
+  .world-plate--center {
+    top: 42%;
+    width: clamp(195px, 56vw, 270px);
+  }
+  .world-plate--side,
+  .world-hero__ingredients,
+  .world-hero__turntable,
+  .world-hero__accent--tr,
+  .world-hero__drag-hint,
+  .world-hero__scroll-lbl {
+    display: none;
+  }
+  .world-hero__copy {
+    max-width: none;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .world-hero__actions {
+    justify-content: center;
+  }
+  .world-hero__footer {
+    justify-content: center;
+  }
+  .dining-table-surface {
+    aspect-ratio: auto;
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    padding: 1.75rem 1.25rem;
+  }
+  .table-plate-btn {
+    position: static;
+    transform: none !important;
+  }
+  .table-plate-btn__disc {
+    width: 112px;
+  }
+}

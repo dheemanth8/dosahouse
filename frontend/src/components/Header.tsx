@@ -15,7 +15,8 @@ export function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
-  const darkTop = normalizedPath === '/smart-card' || normalizedPath === '/qr';
+  const darkTop =
+    normalizedPath === '/' || normalizedPath === '/smart-card' || normalizedPath === '/qr';
   const onLight = !darkTop && !scrolled;
 
   useEffect(() => {
