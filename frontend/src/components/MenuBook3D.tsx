@@ -104,7 +104,7 @@ function RightPageContent({ spread, pageNum, hasNext }: { spread: BookSpread; pa
         )}
       </div>
       <div className="book-footer-tip">
-        ₹{PARCEL_CHARGE}/- extra per parcel · Below ₹1,000: 5% Wallet · ₹1,000+: 10% Wallet
+        ₹{PARCEL_CHARGE}/- extra per parcel · Earn 5% back below ₹1,000 · 10% back on ₹1,000+
       </div>
       <div className="book-page__foot tabular">
         <span>P.{pageNum}</span>

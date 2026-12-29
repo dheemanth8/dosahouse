@@ -49,9 +49,8 @@ export function GeoPopup({
       <h3 className="geo-popup-title">Welcome nearby, {member.full_name.split(' ')[0]}!</h3>
       <p className="geo-popup-copy">
         Hot pure vegetarian dosas, ghee pongal &amp; filter coffee are waiting at Raja’s Dosa House.
-        Pay your full bill with Smart Card <strong>{member.rdh_code}</strong> to earn{' '}
-        <strong>5% Wallet Cashback</strong> (below ₹1,000) or <strong>10% Wallet Cashback</strong>{' '}
-        (₹1,000+).
+        Show your Smart Card <strong>{member.rdh_code}</strong> at billing to earn{' '}
+        <strong>5% back</strong> (below ₹1,000) or <strong>10% back</strong> (₹1,000+).
       </p>
       <p className="geo-popup-addr">{SITE_SETTINGS.address}</p>
       <div className="geo-popup-actions">

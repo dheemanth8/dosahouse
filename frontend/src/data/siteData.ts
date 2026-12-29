@@ -9,7 +9,7 @@ export const SMART_CARD_WALLET_TIERS = [
 ] as const;
 export const SMART_CARD_DISCOUNT_TIERS = SMART_CARD_WALLET_TIERS;
 export const SMART_CARD_DISCOUNT_NOTE =
-  'Full bill paid · Below ₹1,000: 5% added to Wallet · ₹1,000+: 10% added to Wallet';
+  'Earn 5% back below ₹1,000 · 10% back on ₹1,000 & above';
 
 export function computeWalletCashback(billAmount: number): { pct: number; credit: number } {
   const clean = Math.max(0, Number(billAmount || 0));

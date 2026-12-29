@@ -491,15 +491,15 @@ export function HomePage({
           <div data-reveal="">
             <div className="eyebrow eyebrow--turmeric">05 · Digital Smart Card</div>
             <h2 className="display-lg" style={{ color: 'var(--ivory)', margin: '0.75rem 0 1.2rem' }}>
-              One wallet.
+              One card.
               <br />
-              <em>Up to 10% back every bill.</em>
+              <em>Rewards every visit.</em>
             </h2>
-            <p className="lead-copy" style={{ color: 'rgba(253,248,238,0.8)', maxWidth: '46ch' }}>
-              Pay your full bill with zero instant deduction — we credit{' '}
-              <strong style={{ color: 'var(--turmeric)' }}>5% cashback</strong> (below ₹1,000) or{' '}
-              <strong style={{ color: 'var(--turmeric)' }}>10% cashback</strong> (₹1,000 &amp; above)
-              straight into your Raja’s Smart Wallet to redeem on future visits.
+            <p className="lead-copy" style={{ color: 'rgba(253,248,238,0.82)', maxWidth: '46ch' }}>
+              Enjoy your meal, pay your regular bill, and earn{' '}
+              <strong style={{ color: 'var(--turmeric)' }}>5% back</strong> (below ₹1,000) or{' '}
+              <strong style={{ color: 'var(--turmeric)' }}>10% back</strong> (₹1,000 &amp; above) —
+              saved straight to your Raja’s Wallet for next time.
             </p>
             <div
               style={{

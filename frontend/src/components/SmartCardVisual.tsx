@@ -20,7 +20,7 @@ export function SmartCardVisual({
   const balance = member ? inr(Number(member.wallet_balance || 0), 2) : '₹0.00';
   const since = member
     ? `Since ${formatDateShort(member.created_at)}`
-    : '5%–10% Wallet Cashback';
+    : 'Earn 5%–10% Back Every Visit';
 
   const toggleFlip = () => setFlipped((prev) => !prev);
 
@@ -81,7 +81,7 @@ export function SmartCardVisual({
                 </div>
               </div>
               <div className="pc-discount-note">
-                Full bill paid · Below ₹1,000: <strong>5% Wallet</strong> · ₹1,000+: <strong>10% Wallet</strong>
+                Earn <strong>5% back</strong> below ₹1,000 · <strong>10% back</strong> on ₹1,000+
               </div>
             </div>
 
@@ -128,7 +128,7 @@ export function SmartCardVisual({
               </div>
 
               <div className="card-3d-back-foot">
-                <span>Pay full bill · Cashback credited to Wallet</span>
+                <span>Earn on every visit · Redeem anytime</span>
                 <span>{SITE_SETTINGS.hours_morning}</span>
               </div>
             </div>

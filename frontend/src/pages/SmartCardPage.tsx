@@ -91,7 +91,7 @@ export function SmartCardPage({
       onMemberLoaded(updated);
       setSimMsg({
         kind: 'success',
-        text: `Full bill ${inr(amt, 2)} paid — ${inr(credit, 2)} (${pct}%) credited to Wallet!`,
+        text: `${inr(credit, 2)} (${pct}%) added to your Wallet for a ${inr(amt, 2)} bill.`,
       });
     } catch (err) {
       setSimMsg({ kind: 'error', text: err instanceof Error ? err.message : 'Unable to credit wallet.' });
@@ -149,11 +149,11 @@ export function SmartCardPage({
               )}
             </h1>
 
-            <p className="lead-copy" style={{ color: 'rgba(253,248,238,0.82)', marginTop: '1.15rem', maxWidth: '46ch' }}>
-              Pay your <strong>full bill</strong> with no instant deduction — we credit{' '}
-              <strong style={{ color: 'var(--turmeric)' }}>5% cashback</strong> (bills below ₹1,000)
-              or <strong style={{ color: 'var(--turmeric)' }}>10% cashback</strong> (₹1,000 &amp; above)
-              straight into your Raja’s Wallet, just like Reliance rewards.
+            <p className="lead-copy" style={{ color: 'rgba(253,248,238,0.84)', marginTop: '1.15rem', maxWidth: '46ch' }}>
+              Every visit earns real rewards. Get{' '}
+              <strong style={{ color: 'var(--turmeric)' }}>5% back</strong> on bills below ₹1,000 and{' '}
+              <strong style={{ color: 'var(--turmeric)' }}>10% back</strong> on ₹1,000 or more —
+              saved straight to your Raja’s Wallet for your next meal.
             </p>
 
             <form className="lookup-inline-bar" onSubmit={handleCheck} style={{ maxWidth: '440px' }}>
@@ -208,18 +208,18 @@ export function SmartCardPage({
           <div className="wallet-how-grid">
             <div className="wallet-how-step">
               <span className="tabular">01</span>
-              <h3>Pay Full Bill</h3>
-              <p>Billing amount stays the same — no discount deducted at billing time.</p>
+              <h3>Dine &amp; Pay Normally</h3>
+              <p>Enjoy your tiffins and pay your regular bill at the counter.</p>
             </div>
             <div className="wallet-how-step">
               <span className="tabular">02</span>
-              <h3>Earn 5%–10% Cashback</h3>
-              <p>Below ₹1,000 earns <strong>5%</strong>. ₹1,000 &amp; above earns <strong>10%</strong> credited to your Wallet.</p>
+              <h3>Earn Up to 10% Back</h3>
+              <p>Get <strong>5% cashback</strong> below ₹1,000, or <strong>10%</strong> on bills of ₹1,000 and above.</p>
             </div>
             <div className="wallet-how-step">
               <span className="tabular">03</span>
-              <h3>Redeem Anytime</h3>
-              <p>Show your RDH code on your next visit to redeem your accumulated Wallet balance.</p>
+              <h3>Redeem Next Visit</h3>
+              <p>Share your RDH code anytime to use your saved wallet balance.</p>
             </div>
           </div>
 
@@ -255,11 +255,11 @@ export function SmartCardPage({
                 <div className="wallet-sim-panel">
                   <div className="wallet-sim-head">
                     <div>
-                      <div className="eyebrow">Counter Preview Simulator (Local Mode Only)</div>
-                      <h3>Test Adding Cashback to Wallet</h3>
+                      <div className="eyebrow">Preview Mode · Local Test Only</div>
+                      <h3>Try Adding Cashback to Wallet</h3>
                     </div>
                     <span className="wallet-sim-badge">
-                      Bill Paid = Full Amount · {preview.pct}% Cashback → +{inr(preview.credit, 2)}
+                      {preview.pct}% Cashback → +{inr(preview.credit, 2)} added to Wallet
                     </span>
                   </div>
 
@@ -327,9 +327,9 @@ export function SmartCardPage({
 
                 {history.length === 0 ? (
                   <p className="wallet-passbook__empty">
-                    No wallet transactions yet. On your next visit, pay your full bill and show{' '}
-                    <strong>{member.rdh_code}</strong> to earn 5% or 10% cashback straight into your
-                    Wallet.
+                    Your passbook is empty for now. Share your code{' '}
+                    <strong>{member.rdh_code}</strong> at billing to start earning rewards on every
+                    visit.
                   </p>
                 ) : (
                   <div className="wallet-ledger">
@@ -385,18 +385,16 @@ export function SmartCardPage({
             <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'center' }}>
               <div className="eyebrow eyebrow--gold">Instant Wallet Lookup</div>
               <h2 className="display-md" style={{ margin: '0.65rem 0 0.9rem' }}>
-                Enter your mobile number above.
+                Check your wallet in seconds.
               </h2>
               <p className="lead-copy">
-                Your Smart Card Wallet balance, lifetime cashback earned, and passbook will appear
-                right here. No password required.
+                Enter your registered mobile number above to view your wallet balance, total
+                rewards earned, and recent visits.
               </p>
               {STORAGE_MODE === 'local' && (
                 <p style={{ marginTop: '1.25rem', fontSize: '0.84rem', color: 'var(--muted)' }}>
-                  Preview mode saves wallets in this browser’s <code>localStorage</code> with a
-                  built-in counter simulator so you can test adding 5% / 10% cashback. Add{' '}
-                  <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> to{' '}
-                  <code>.env</code> for live Supabase cloud sync.
+                  Running in browser preview mode with sample wallet testing enabled. Connect
+                  Supabase in <code>.env</code> to sync real customer wallets.
                 </p>
               )}
             </div>
