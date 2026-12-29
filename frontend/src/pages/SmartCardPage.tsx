@@ -2,19 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Ambient3DField } from '../components/Ambient3DField';
 import { SmartCardVisual } from '../components/SmartCardVisual';
-import {
-  SITE_SETTINGS,
-  SMART_CARD_WALLET_TIERS,
-  computeWalletCashback,
-} from '../data/siteData';
+import { SITE_SETTINGS, SMART_CARD_WALLET_TIERS } from '../data/siteData';
 import { animateNumber } from '../hooks/useMotion';
 import { formatDateShort, inr } from '../lib/format';
-import {
-  STORAGE_MODE,
-  creditLocalWalletCashback,
-  lookupMemberByMobile,
-  redeemLocalWallet,
-} from '../lib/store';
+import { STORAGE_MODE, lookupMemberByMobile } from '../lib/store';
 import type { SmartCardMember } from '../types';
 
 export function SmartCardPage({
@@ -34,11 +25,6 @@ export function SmartCardPage({
   const [error, setError] = useState('');
   const [checking, setChecking] = useState(false);
 
-  // Local preview billing simulator state
-  const [billInput, setBillInput] = useState('1200');
-  const [redeemInput, setRedeemInput] = useState('');
-  const [simMsg, setSimMsg] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
-
   const balanceRef = useRef<HTMLDivElement>(null);
   const earnedRef = useRef<HTMLDivElement>(null);
   const visitsRef = useRef<HTMLDivElement>(null);
@@ -46,7 +32,6 @@ export function SmartCardPage({
   const walletBalance = Number(member?.wallet_balance || 0);
   const totalEarned = Number(member?.total_cashback_earned || 0);
   const history = member?.wallet_history || [];
-  const preview = computeWalletCashback(Number(billInput || 0));
 
   useEffect(() => {
     if (!member) return;
@@ -73,46 +58,6 @@ export function SmartCardPage({
       setError(err instanceof Error ? err.message : 'Unable to check card.');
     } finally {
       setChecking(false);
-    }
-  };
-
-  const handleCreditDemo = (e: FormEvent) => {
-    e.preventDefault();
-    if (!member) return;
-    setSimMsg(null);
-    try {
-      const amt = Number(billInput);
-      const { pct, credit } = computeWalletCashback(amt);
-      const updated = creditLocalWalletCashback(
-        member.rdh_code,
-        amt,
-        `Full bill ${inr(amt, 2)} paid (${pct}% wallet cashback)`,
-      );
-      onMemberLoaded(updated);
-      setSimMsg({
-        kind: 'success',
-        text: `${inr(credit, 2)} (${pct}%) added to your Wallet for a ${inr(amt, 2)} bill.`,
-      });
-    } catch (err) {
-      setSimMsg({ kind: 'error', text: err instanceof Error ? err.message : 'Unable to credit wallet.' });
-    }
-  };
-
-  const handleRedeemDemo = (e: FormEvent) => {
-    e.preventDefault();
-    if (!member) return;
-    setSimMsg(null);
-    try {
-      const amt = Number(redeemInput);
-      const updated = redeemLocalWallet(member.rdh_code, amt, 'Redeemed on dining bill');
-      onMemberLoaded(updated);
-      setRedeemInput('');
-      setSimMsg({
-        kind: 'success',
-        text: `Redeemed ${inr(amt, 2)} from Wallet balance.`,
-      });
-    } catch (err) {
-      setSimMsg({ kind: 'error', text: err instanceof Error ? err.message : 'Unable to redeem.' });
     }
   };
 
@@ -250,72 +195,6 @@ export function SmartCardPage({
                 </div>
               </div>
 
-              {/* Local preview interactive billing simulator (hidden in live Supabase mode) */}
-              {STORAGE_MODE === 'local' && (
-                <div className="wallet-sim-panel">
-                  <div className="wallet-sim-head">
-                    <div>
-                      <div className="eyebrow">Preview Mode · Local Test Only</div>
-                      <h3>Try Adding Cashback to Wallet</h3>
-                    </div>
-                    <span className="wallet-sim-badge">
-                      {preview.pct}% Cashback → +{inr(preview.credit, 2)} added to Wallet
-                    </span>
-                  </div>
-
-                  {simMsg && (
-                    <div className={simMsg.kind === 'success' ? 'form-success' : 'form-error'}>
-                      {simMsg.text}
-                    </div>
-                  )}
-
-                  <div className="wallet-sim-forms">
-                    <form onSubmit={handleCreditDemo} className="wallet-sim-form">
-                      <label htmlFor="sim-bill">Customer Bill Amount (₹)</label>
-                      <div className="wallet-sim-row">
-                        <input
-                          id="sim-bill"
-                          type="number"
-                          min="1"
-                          step="1"
-                          required
-                          value={billInput}
-                          onChange={(e) => setBillInput(e.target.value)}
-                          placeholder="e.g. 500 or 1200"
-                        />
-                        <button type="submit" className="btn btn--turmeric btn--sm">
-                          + Credit {preview.pct}%
-                        </button>
-                      </div>
-                    </form>
-
-                    <form onSubmit={handleRedeemDemo} className="wallet-sim-form">
-                      <label htmlFor="sim-redeem">Redeem From Wallet (₹)</label>
-                      <div className="wallet-sim-row">
-                        <input
-                          id="sim-redeem"
-                          type="number"
-                          min="1"
-                          step="0.01"
-                          max={walletBalance || undefined}
-                          required
-                          value={redeemInput}
-                          onChange={(e) => setRedeemInput(e.target.value)}
-                          placeholder={`Max ${walletBalance.toFixed(2)}`}
-                        />
-                        <button
-                          type="submit"
-                          className="btn btn--maroon btn--sm"
-                          disabled={walletBalance <= 0}
-                        >
-                          Redeem
-                        </button>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              )}
-
               {/* Wallet Passbook / Transaction Ledger */}
               <div className="wallet-passbook">
                 <div className="wallet-passbook__head">
@@ -393,8 +272,8 @@ export function SmartCardPage({
               </p>
               {STORAGE_MODE === 'local' && (
                 <p style={{ marginTop: '1.25rem', fontSize: '0.84rem', color: 'var(--muted)' }}>
-                  Running in browser preview mode with sample wallet testing enabled. Connect
-                  Supabase in <code>.env</code> to sync real customer wallets.
+                  Rewards are credited automatically after billing at the counter. Connect Supabase
+                  in <code>.env</code> to sync live customer wallets from your billing app.
                 </p>
               )}
             </div>
